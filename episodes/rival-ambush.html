@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Rival Ambush — F1 Strategy &amp; Civil War Dossier | The F1 Wire</title>
-  <meta name="description" content="Inside The Rival Ambush: intra-team flashpoints, strategy room timing, and how Formula 1 rivalries detonate behind closed doors." />
+  <meta name="description" content="Full investigative breakdown of The Rival Ambush (Ep. 02): undercut timing, pit-wall orders, teammate flashpoints, and championship fallout." />
   <link rel="canonical" href="https://thef1wire.com/episodes/rival-ambush.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="video.other" />
   <meta property="og:url" content="https://thef1wire.com/episodes/rival-ambush.html" />
   <meta property="og:title" content="The Rival Ambush — The F1 Wire (Ep. 02)" />
   <meta property="og:description" content="Strategy-room blind-sides and teammate flashpoints across the 2026 Formula 1 campaign." />
-  <meta property="og:image" content="https://thef1wire.com/ep2-rival-ambush.jpg" />
+  <meta property="og:image" content="https://thef1wire.com/images/ep2-rival-ambush.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@TheF1WireCom" />
+  <meta name="twitter:image" content="https://thef1wire.com/images/ep2-rival-ambush.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -22,7 +23,7 @@
     "description": "In Formula 1, the overtake that decides a season rarely happens on Sunday—it starts weeks earlier inside rival strategy rooms.",
     "uploadDate": "2026-12-29",
     "duration": "PT4M36S",
-    "thumbnailUrl": ["https://thef1wire.com/ep2-rival-ambush.jpg", "https://i.ytimg.com/vi/qG2eixX14Kw/maxresdefault.jpg"],
+    "thumbnailUrl": ["https://thef1wire.com/images/ep2-rival-ambush.jpg", "https://i.ytimg.com/vi/qG2eixX14Kw/maxresdefault.jpg"],
     "contentUrl": "https://www.youtube.com/watch?v=qG2eixX14Kw",
     "embedUrl": "https://www.youtube.com/embed/qG2eixX14Kw"
   }
@@ -33,7 +34,7 @@
   <style>
     :root { --bg:#080a0f; --surface:#10141d; --border:rgba(255,255,255,.09); --text:#f5f7fa; --muted:#98a2b3; --red:#ff1e14; --merc:#00d2be; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.7; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.75; }
     h1,h2,.brand { font-family:'Space Grotesk',sans-serif; }
     .mono { font-family:'JetBrains Mono',monospace; }
     a { color:inherit; text-decoration:none; }
@@ -46,16 +47,21 @@
     header { padding:48px 0 24px; }
     .kicker { color:var(--merc); font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; }
     h1 { font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.08; margin-bottom:14px; }
-    .player { aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--border); margin:24px 0 32px; background:#050609; }
+    .hero-cover { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:14px; border:1px solid var(--border); margin-bottom:20px; }
+    .player { aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--border); margin:16px 0 32px; background:#050609; }
     .player iframe { width:100%; height:100%; border:0; }
     article p { color:var(--muted); margin-bottom:18px; font-size:1.02rem; }
-    article h2 { font-size:1.35rem; margin:28px 0 10px; color:var(--text); }
+    article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--text); }
+    .transcript-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin:24px 0; }
+    .transcript-box p { font-size:.96rem; margin-bottom:14px; }
+    .transcript-box p:last-child { margin-bottom:0; }
     .timestamps { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 24px; margin:28px 0; }
-    .timestamps li { list-style:none; padding:6px 0; border-bottom:1px solid var(--border); font-size:.92rem; color:var(--muted); }
+    .timestamps li { list-style:none; padding:8px 0; border-bottom:1px solid var(--border); font-size:.92rem; color:var(--muted); }
     .timestamps li:last-child { border-bottom:0; }
     .timestamps span { color:var(--merc); margin-right:12px; font-weight:700; }
     .next-row { display:flex; gap:12px; flex-wrap:wrap; margin:36px 0 64px; }
     .btn-ghost { background:var(--surface); border:1px solid var(--border); }
+    footer { border-top:1px solid var(--border); padding:28px 0; color:var(--muted); font-size:.86rem; }
   </style>
 </head>
 <body>
@@ -66,18 +72,33 @@
       <h1>The Rival Ambush: How F1 Teams Blindside Each Other Behind Closed Doors</h1>
       <p style="color:var(--muted);">Published Dec 29, 2026 &bull; Strategy timing, pit-wall orders, and teammate tension.</p>
     </header>
+    <img src="https://thef1wire.com/images/ep2-rival-ambush.jpg" width="1280" height="720" alt="The Rival Ambush documentary cover art" class="hero-cover" />
     <div class="player"><iframe src="https://www.youtube.com/embed/qG2eixX14Kw" title="The Rival Ambush" allowfullscreen></iframe></div>
     <article>
-      <p>The decisive pass in Formula 1 rarely starts with a late braking zone—it starts with pit-wall calls, undercut windows, and internal friction that compounds over an entire season.</p>
+      <p>The decisive pass in Formula 1 rarely starts with a late braking move into Turn 1. It starts with pit-wall call trees, undercut simulations, radio framing, and internal garage politics that compound across a full season. Episode 02 of The F1 Wire breaks down how rival ambushes—both external and internal—turn tight title races into civil wars.</p>
+
       <h2>When Two Alphas Share One Garage</h2>
-      <p>Early-season momentum can mask deeper structural tension. Once stewards’ penalties, lap-one contacts, and team-order radio exchanges stack up, constructors spend as much energy managing optics as extracting pace.</p>
+      <p>Parity inside a box is the hardest problem in motorsport management. When two drivers extract comparable qualifying speed, every strategic choice carries asymmetric consequences: who pits first to cover a rival, who absorbs dirty air to protect a one-stop window, and which side of the garage gets the benefit of a safety-car gamble.</p>
+      <p>Early-season harmony often survives only because the car has enough margin to mask conflicting incentives. The moment pace converges, subtle radio phrasing and post-race briefings become leverage in contract negotiations and leadership reviews.</p>
+
+      <h2>Steward Calls, Undercuts, and Escalation</h2>
+      <p>High-stakes ambushes thrive in gray areas—aggressive pit-lane entries, marginal corner-entry defenses, and split-second calls to stay out on aging rubber. Even when race control clears an incident, the psychological residue lingers into the next qualifying session, forcing drivers to leave margin on braking zones or over-commit on out-laps.</p>
+
       <h2>Championship Cost of Unchecked Friction</h2>
-      <p>Points lost to avoidable collisions and late strategic compromises echo directly into constructors’ standings and leadership turnover.</p>
+      <p>In a tight constructors’ battle, one avoidable collision or mistimed stop does not just cost a trophy; it alters prize-money tiers, sponsor activation, and board patience. Teams that manage intra-garage friction early preserve points on their worst Sundays.</p>
+
+      <h2>Cleaned Dossier Breakdown &amp; Key Beats</h2>
+      <div class="transcript-box">
+        <p><strong>Opening Thesis:</strong> Strategy rooms weaponize timing just as often as tire compounds. A well-timed call can neutralize raw straight-line speed before the rival reacts.</p>
+        <p><strong>Flashpoint Mechanics:</strong> Escalation rarely comes from a single lap; it builds through unaddressed compromises across consecutive stints.</p>
+        <p><strong>Closing Takeaway:</strong> Disciplined pit-wall authority is the difference between absorbing an ambush and letting it fracture the entire team.</p>
+      </div>
+
       <ul class="timestamps">
-        <li><span class="mono">00:00</span>Garage flashpoints &amp; unmanageable pressure</li>
-        <li><span class="mono">00:44</span>Opening stints, undercuts &amp; early momentum</li>
-        <li><span class="mono">01:49</span>Steward calls &amp; turning-point incidents</li>
-        <li><span class="mono">03:18</span>Constructors’ gap &amp; post-season fallout</li>
+        <li><span class="mono">00:00</span>Garage flashpoints, radio optics, and unmanageable pressure</li>
+        <li><span class="mono">00:44</span>Opening stints, undercut windows, and early momentum</li>
+        <li><span class="mono">01:49</span>Steward calls, contact risk, and turning-point incidents</li>
+        <li><span class="mono">03:18</span>Constructors’ gap, contract leverage, and post-season fallout</li>
       </ul>
     </article>
     <div class="next-row">
@@ -86,5 +107,6 @@
       <a href="/" class="btn btn-ghost">Back to Hub</a>
     </div>
   </main>
+  <footer><div class="wrap">Contact: <a href="mailto:Contact@TheF1Wire.com">Contact@TheF1Wire.com</a> &bull; <a href="/sitemap.xml">Sitemap</a></div></footer>
 </body>
 </html>
