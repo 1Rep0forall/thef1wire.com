@@ -254,7 +254,6 @@
       </div>
     </div></header>
 
-    <!-- All series sections render dynamically from VIDEO_CATALOG below -->
     <div id="seriesRoot"></div>
 
     <section id="shorts"><div class="container"><div class="shorts-card">
@@ -276,10 +275,11 @@
 
     <section id="dispatch"><div class="container"><div class="dispatch-panel">
       <div class="sec-kicker">Weekly Briefing</div><h2>Get the Wire Dispatch</h2>
-      <form class="dispatch-form" id="dispatchForm">
+      <form class="dispatch-form" id="dispatchForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
         <label for="emailInput" class="skip-link">Email address</label>
-        <input type="email" id="emailInput" placeholder="you@domain.com" required />
-        <input type="hidden" id="topicInput" value="Weekly Dispatch" />
+        <input type="email" id="emailInput" name="email" placeholder="you@domain.com" required />
+        <input type="hidden" id="topicInput" name="topic" value="Weekly Dispatch" />
+        <input type="hidden" name="_replyto" value="Contact@TheF1Wire.com" />
         <button type="submit" class="btn btn-red">Join Dispatch</button>
       </form>
       <div class="toast" id="dispatchToast" role="status"></div>
@@ -298,15 +298,9 @@
   </div></footer>
 
   <script>
-    const DISPATCH_ENDPOINT = ''; // Paste Formspree, Buttondown, or Beehiiv endpoint URL
+    const DISPATCH_ENDPOINT = 'https://formspree.io/f/YOUR_FORMSPREE_ID';
+    const FALLBACK_EMAIL = 'Contact@TheF1Wire.com';
 
-    /* =========================================================================
-       UNIVERSAL VIDEO CATALOG
-       To add a future episode or series:
-       1. Add/update an object in VIDEO_CATALOG (keep date, status, img, note).
-       2. Flip status from 'queued' -> 'live' and add youtubeId + duration + page.
-       Everything else (cards, dates, filters, hero tabs, ticker, metrics) updates automatically.
-       ========================================================================= */
     const VIDEO_CATALOG = [
       {
         id: 'dossiers',
@@ -317,56 +311,11 @@
         playlistUrl: 'https://www.youtube.com/playlist?list=PLf8tGK42ZGVg',
         playlistLabel: 'Playlist ↗',
         episodes: [
-          {
-            code: 'Ep 01',
-            shortTab: 'Ep. 01 Mutiny',
-            title: 'The Mercedes Mutiny',
-            note: 'Correlation gaps and Brackley’s 2026 reset.',
-            img: 'images/ep1-mercedes-mutiny.jpg',
-            date: 'Dec 28',
-            duration: '4:36',
-            status: 'live',
-            featured: true,
-            youtubeId: 'fnKM36aZULY',
-            page: '/episodes/mercedes-mutiny.html'
-          },
-          {
-            code: 'Ep 02',
-            shortTab: 'Ep. 02 Ambush',
-            title: 'The Rival Ambush',
-            note: 'Strategy-room timing and teammate friction.',
-            img: 'images/ep2-rival-ambush.jpg',
-            date: 'Dec 29',
-            duration: '4:36',
-            status: 'live',
-            featured: true,
-            youtubeId: 'qG2eixX14Kw',
-            page: '/episodes/rival-ambush.html'
-          },
-          {
-            code: 'Ep 03',
-            title: 'The Wind Tunnel Gamble',
-            note: 'CFD allocation and aero traps.',
-            img: 'images/ep3-wind-tunnel-gamble.jpg',
-            date: 'Dec 30',
-            status: 'queued'
-          },
-          {
-            code: 'Ep 04',
-            title: '2026 Power Unit Wars',
-            note: 'Energy deployment and PU parity.',
-            img: 'images/ep4-power-unit-wars.jpg',
-            date: 'Dec 31',
-            status: 'queued'
-          },
-          {
-            code: 'Ep 05',
-            title: 'The Grid Reset',
-            note: 'Seats and budgets for 2027.',
-            img: 'images/ep5-grid-reset.jpg',
-            date: 'Jan 1',
-            status: 'queued'
-          }
+          { code: 'Ep 01', shortTab: 'Ep. 01 Mutiny', title: 'The Mercedes Mutiny', note: 'Correlation gaps and Brackley’s 2026 reset.', img: 'images/ep1-mercedes-mutiny.jpg', date: 'Dec 28', duration: '4:36', status: 'live', featured: true, youtubeId: 'fnKM36aZULY', page: '/episodes/mercedes-mutiny.html' },
+          { code: 'Ep 02', shortTab: 'Ep. 02 Ambush', title: 'The Rival Ambush', note: 'Strategy-room timing and teammate friction.', img: 'images/ep2-rival-ambush.jpg', date: 'Dec 29', duration: '4:36', status: 'live', featured: true, youtubeId: 'qG2eixX14Kw', page: '/episodes/rival-ambush.html' },
+          { code: 'Ep 03', title: 'The Wind Tunnel Gamble', note: 'CFD allocation and aero traps.', img: 'images/ep3-wind-tunnel-gamble.jpg', date: 'Dec 30', status: 'queued' },
+          { code: 'Ep 04', title: '2026 Power Unit Wars', note: 'Energy deployment and PU parity.', img: 'images/ep4-power-unit-wars.jpg', date: 'Dec 31', status: 'queued' },
+          { code: 'Ep 05', title: 'The Grid Reset', note: 'Seats and budgets for 2027.', img: 'images/ep5-grid-reset.jpg', date: 'Jan 1', status: 'queued' }
         ]
       },
       {
@@ -378,67 +327,23 @@
         playlistUrl: 'https://www.youtube.com/playlist?list=PLJoX6RLd7zHc',
         playlistLabel: '2027 Reset Playlist ↗',
         episodes: [
-          {
-            code: 'S1 Ep 01',
-            shortTab: '58/42 Flip',
-            title: 'The 58/42 Flip',
-            note: '3,150 MJ/h ICE flow & 290km races.',
-            img: 'images/s1-ep1-58-42-flip.jpg',
-            date: 'Dec 29',
-            duration: '4:22',
-            status: 'live',
-            featured: true,
-            youtubeId: '5-VnDJxDhv8',
-            page: '/episodes/58-42-flip.html'
-          },
-          {
-            code: 'S1 Ep 02',
-            title: 'The Macarena Wing',
-            note: 'Rotating rear-flap mechanics.',
-            img: 'images/s1-ep2-macarena-wing.jpg',
-            date: 'Jan 2',
-            status: 'queued'
-          },
-          {
-            code: 'S1 Ep 03',
-            title: 'Newey’s Floor Puzzle',
-            note: 'Bib shifts & C6 tyre windows.',
-            img: 'images/s1-ep3-newey-floor.jpg',
-            date: 'Jan 3',
-            status: 'queued'
-          },
-          {
-            code: 'S1 Ep 04',
-            title: 'The No. 1 Curse',
-            note: 'Champion plate dynamics.',
-            img: 'images/s1-ep4-no1-curse.jpg',
-            date: 'Jan 4',
-            status: 'queued'
-          },
-          {
-            code: 'S1 Ep 05',
-            title: 'The Luxury Invasion',
-            note: 'Rebrands & paddock contracts.',
-            img: 'images/s1-ep5-luxury-invasion.jpg',
-            date: 'Jan 5',
-            status: 'queued'
-          }
+          { code: 'S1 Ep 01', shortTab: '58/42 Flip', title: 'The 58/42 Flip', note: '3,150 MJ/h ICE flow & 290km races.', img: 'images/s1-ep1-58-42-flip.jpg', date: 'Dec 29', duration: '4:22', status: 'live', featured: true, youtubeId: '5-VnDJxDhv8', page: '/episodes/58-42-flip.html' },
+          { code: 'S1 Ep 02', title: 'The Macarena Wing', note: 'Rotating rear-flap mechanics.', img: 'images/s1-ep2-macarena-wing.jpg', date: 'Jan 2', status: 'queued' },
+          { code: 'S1 Ep 03', title: 'Newey’s Floor Puzzle', note: 'Bib shifts & C6 tyre windows.', img: 'images/s1-ep3-newey-floor.jpg', date: 'Jan 3', status: 'queued' },
+          { code: 'S1 Ep 04', title: 'The No. 1 Curse', note: 'Champion plate dynamics.', img: 'images/s1-ep4-no1-curse.jpg', date: 'Jan 4', status: 'queued' },
+          { code: 'S1 Ep 05', title: 'The Luxury Invasion', note: 'Rebrands & paddock contracts.', img: 'images/s1-ep5-luxury-invasion.jpg', date: 'Jan 5', status: 'queued' }
         ]
       }
     ];
 
-    /* --- Auto-render nav, metrics, ticker, series cards, and featured monitor --- */
     const allEpisodes = VIDEO_CATALOG.flatMap((s) => s.episodes.map((ep) => ({ ...ep, series: s })));
     const liveEpisodes = allEpisodes.filter((ep) => ep.status === 'live');
     const featuredEpisodes = liveEpisodes.filter((ep) => ep.featured);
 
-    // Nav links
-    const navHtml = VIDEO_CATALOG.map((s) => `<a href="#${s.id}">${s.navLabel}</a>`).join('') +
-      `<a href="#shorts">Shorts</a><a href="#channels">Channels</a>`;
+    const navHtml = VIDEO_CATALOG.map((s) => `<a href="#${s.id}">${s.navLabel}</a>`).join('') + `<a href="#shorts">Shorts</a><a href="#channels">Channels</a>`;
     document.getElementById('navLinks').innerHTML = navHtml;
     document.getElementById('mobileDrawer').innerHTML = navHtml + `<a href="#dispatch" class="btn btn-merc">Join Wire Dispatch</a>`;
 
-    // Hero metrics
     const pageCount = liveEpisodes.filter((ep) => ep.page).length;
     document.getElementById('heroMetrics').innerHTML = `
       <div class="metric"><strong class="mono">${liveEpisodes.length} LIVE</strong><span>Episodes Published</span></div>
@@ -446,13 +351,11 @@
       <div class="metric"><strong class="mono">6 FEEDS</strong><span>Cross-Platform Wire</span></div>
     `;
 
-    // Ticker
     const tickerItems = liveEpisodes.map((ep) =>
       `<div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>${ep.code.toUpperCase()}:</strong> ${ep.title}${ep.duration ? ` (${ep.duration})` : ''}</div>`
     ).join('') + `<div class="ticker-item"><span class="tag-merc">SHORT</span> <strong>Season 2026 Teaser:</strong> Watch on YouTube Shorts</div>`;
     document.getElementById('tickerTrack').innerHTML = tickerItems + tickerItems;
 
-    // Universal episode card template
     function renderCard(ep, series) {
       const isLive = ep.status === 'live';
       const metaLabel = `${ep.code} &bull; ${isLive ? 'Live' : 'Queued'}`;
@@ -472,39 +375,16 @@
         ? `<div class="card-actions">${ep.page ? `<a href="${ep.page}" class="dossier-link">Dossier &rarr;</a>` : ''}<button type="button" class="copy-btn" data-url="${fullCopyUrl}">Copy URL</button></div>`
         : `<button type="button" class="notify-btn" data-topic="${series.title} ${ep.code}: ${ep.title}">Notify me</button>`;
 
-      return `
-        <article class="dossier-card ${isLive ? 'is-live' : ''}" data-status="${ep.status}">
-          ${thumb}
-          <div class="card-body">
-            <div class="card-meta">${metaLabel}</div>
-            <h3>${titleHtml}</h3>
-            <p class="card-note">${ep.note}</p>
-            <div class="card-foot"><span>${footLeft}</span>${rightAction}</div>
-          </div>
-        </article>`;
+      return `<article class="dossier-card ${isLive ? 'is-live' : ''}" data-status="${ep.status}">${thumb}<div class="card-body"><div class="card-meta">${metaLabel}</div><h3>${titleHtml}</h3><p class="card-note">${ep.note}</p><div class="card-foot"><span>${footLeft}</span>${rightAction}</div></div></article>`;
     }
 
-    // Render all series sections with identical filter + date format
     document.getElementById('seriesRoot').innerHTML = VIDEO_CATALOG.map((series) => {
       const total = series.episodes.length;
       const liveCount = series.episodes.filter((e) => e.status === 'live').length;
       const queuedCount = total - liveCount;
-      return `
-        <section id="${series.id}"><div class="container">
-          <div class="sec-head">
-            <div><div class="sec-kicker">${series.kicker}</div><h2 class="sec-title">${series.title}</h2></div>
-            <div class="filter-row" data-series-filter="${series.id}">
-              <button type="button" class="filter-btn active" data-filter="all">All (${total})</button>
-              <button type="button" class="filter-btn" data-filter="live">Live Now (${liveCount})</button>
-              <button type="button" class="filter-btn" data-filter="queued">Queued (${queuedCount})</button>
-              ${series.playlistUrl ? `<a href="${series.playlistUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${series.playlistLabel}</a>` : ''}
-            </div>
-          </div>
-          <div class="cards-5">${series.episodes.map((ep) => renderCard(ep, series)).join('')}</div>
-        </div></section>`;
+      return `<section id="${series.id}"><div class="container"><div class="sec-head"><div><div class="sec-kicker">${series.kicker}</div><h2 class="sec-title">${series.title}</h2></div><div class="filter-row" data-series-filter="${series.id}"><button type="button" class="filter-btn active" data-filter="all">All (${total})</button><button type="button" class="filter-btn" data-filter="live">Live Now (${liveCount})</button><button type="button" class="filter-btn" data-filter="queued">Queued (${queuedCount})</button>${series.playlistUrl ? `<a href="${series.playlistUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${series.playlistLabel}</a>` : ''}</div></div><div class="cards-5">${series.episodes.map((ep) => renderCard(ep, series)).join('')}</div></div></section>`;
     }).join('');
 
-    // Monitor facade & tabs (auto-populated from featured live episodes)
     const stage = document.getElementById('monitorStage');
     const titleEl = document.getElementById('monitorTitle');
     const metaEl = document.getElementById('monitorMeta');
@@ -529,36 +409,24 @@
       });
     }
 
-    tabsContainer.innerHTML = featuredEpisodes.map((ep, idx) =>
-      `<button type="button" class="tab-chip ${idx === 0 ? 'active' : ''}" data-idx="${idx}">${ep.shortTab || ep.code}</button>`
-    ).join('');
-
+    tabsContainer.innerHTML = featuredEpisodes.map((ep, idx) => `<button type="button" class="tab-chip ${idx === 0 ? 'active' : ''}" data-idx="${idx}">${ep.shortTab || ep.code}</button>`).join('');
     if (featuredEpisodes.length) loadFacade(featuredEpisodes[0]);
+    tabsContainer.querySelectorAll('.tab-chip').forEach((chip) => chip.addEventListener('click', () => {
+      tabsContainer.querySelectorAll('.tab-chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      loadFacade(featuredEpisodes[Number(chip.dataset.idx)]);
+    }));
 
-    tabsContainer.querySelectorAll('.tab-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        tabsContainer.querySelectorAll('.tab-chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        loadFacade(featuredEpisodes[Number(chip.dataset.idx)]);
-      });
-    });
-
-    // Per-series filters
     document.querySelectorAll('[data-series-filter]').forEach((group) => {
       const sectionEl = document.getElementById(group.dataset.seriesFilter);
-      group.querySelectorAll('.filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          group.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          const f = btn.dataset.filter;
-          sectionEl.querySelectorAll('.dossier-card').forEach((c) => {
-            c.classList.toggle('hidden-card', f !== 'all' && c.dataset.status !== f);
-          });
-        });
-      });
+      group.querySelectorAll('.filter-btn').forEach((btn) => btn.addEventListener('click', () => {
+        group.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        sectionEl.querySelectorAll('.dossier-card').forEach((c) => c.classList.toggle('hidden-card', f !== 'all' && c.dataset.status !== f));
+      }));
     });
 
-    // Mobile nav
     const menuToggle = document.getElementById('menuToggle');
     const mobileDrawer = document.getElementById('mobileDrawer');
     menuToggle.addEventListener('click', () => {
@@ -566,10 +434,10 @@
       menuToggle.setAttribute('aria-expanded', String(open));
     });
 
-    // Copy URL, Notify Me, Dispatch form
     const toast = document.getElementById('dispatchToast');
     const topicInput = document.getElementById('topicInput');
     const emailInput = document.getElementById('emailInput');
+    const dispatchForm = document.getElementById('dispatchForm');
 
     document.querySelectorAll('.copy-btn').forEach((btn) => btn.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(btn.dataset.url); btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy URL', 1500); } catch {}
@@ -581,23 +449,31 @@
       emailInput.focus();
     }));
 
-    document.getElementById('dispatchForm').addEventListener('submit', async (e) => {
+    dispatchForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = emailInput.value.trim();
       if (!email) return;
-      const payload = { email, topic: topicInput.value || 'Weekly Dispatch', source: 'thef1wire.com' };
-      if (DISPATCH_ENDPOINT) {
+      const topic = topicInput.value || 'Weekly Dispatch';
+      const payload = { email, topic, source: 'thef1wire.com', recipient: FALLBACK_EMAIL };
+
+      if (DISPATCH_ENDPOINT && !DISPATCH_ENDPOINT.includes('YOUR_FORMSPREE_ID')) {
         try {
-          const r = await fetch(DISPATCH_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+          const r = await fetch(DISPATCH_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload)
+          });
           if (!r.ok) throw new Error();
-          toast.textContent = `Subscribed ${email} (${payload.topic}).`;
-        } catch { toast.textContent = `Endpoint error—saved ${email} locally.`; }
-      } else {
-        try { const arr = JSON.parse(localStorage.getItem('f1wire_dispatch') || '[]'); arr.push({ ...payload, ts: new Date().toISOString() }); localStorage.setItem('f1wire_dispatch', JSON.stringify(arr)); } catch {}
-        toast.textContent = `Logged ${email} for ${payload.topic}. Add DISPATCH_ENDPOINT to sync remotely.`;
+          toast.textContent = `Subscribed ${email} (${topic}) — routed to ${FALLBACK_EMAIL}.`;
+          emailInput.value = '';
+          topicInput.value = 'Weekly Dispatch';
+          return;
+        } catch {}
       }
-      emailInput.value = '';
-      topicInput.value = 'Weekly Dispatch';
+
+      const subject = encodeURIComponent(`The F1 Wire Dispatch: ${topic}`);
+      const body = encodeURIComponent(`Subscriber email: ${email}\nTopic: ${topic}\nSource: https://thef1wire.com/`);
+      toast.innerHTML = `Endpoint ID pending — <a href="mailto:${FALLBACK_EMAIL}?subject=${subject}&body=${body}" style="text-decoration:underline;">send directly to ${FALLBACK_EMAIL}</a>.`;
     });
   </script>
 </body>
