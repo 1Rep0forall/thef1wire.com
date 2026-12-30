@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The F1 Wire — Formula 1 News, Daily Shorts &amp; Documentary Deep Dives</title>
-  <meta name="description" content="Independent Formula 1 news, inside paddock stories, daily F1 Shorts, and serialized documentary dossiers on the 2026–2027 reset, banned tech, and F1 rivalries." />
-  <meta name="keywords" content="Formula 1, F1 news, F1 documentaries, F1 Shorts, The F1 Wire, F1 2026, F1 2027 reset, Banned in F1, Mercedes F1, Ferrari F1" />
+  <meta name="description" content="Independent Formula 1 news, inside paddock stories, daily 9:16 Shorts, and serialized documentary dossiers on the 2026–2027 reset, Mercedes mutiny, Ferrari civil war, and banned F1 tech." />
+  <meta name="keywords" content="Formula 1, F1 news, F1 documentaries, F1 Shorts, The F1 Wire, F1 2026, F1 2027 reset, 58/42 flip, Mercedes F1, Ferrari F1" />
   <meta name="author" content="The F1 Wire" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#080a0f" />
@@ -106,6 +106,16 @@
         "publisher": { "@id": "https://thef1wire.com/#organization" }
       },
       {
+        "@type": "VideoObject",
+        "name": "Season 2026 Official Teaser — The F1 Wire",
+        "description": "Vertical YouTube Short introducing The F1 Wire's 2026–2027 investigative coverage.",
+        "uploadDate": "2026-12-28",
+        "thumbnailUrl": ["https://i.ytimg.com/vi/jbHB5T-SJwk/hqdefault.jpg"],
+        "contentUrl": "https://www.youtube.com/shorts/jbHB5T-SJwk",
+        "embedUrl": "https://www.youtube.com/embed/jbHB5T-SJwk",
+        "publisher": { "@id": "https://thef1wire.com/#organization" }
+      },
+      {
         "@type": "ItemList",
         "name": "The F1 Wire 5-Part Launch Series",
         "itemListElement": [
@@ -122,17 +132,17 @@
           {
             "@type": "Question",
             "name": "What is The F1 Wire?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The F1 Wire is an independent Formula 1 media hub publishing serialized 16:9 documentary dossiers, daily vertical Shorts, and sharp paddock breakdowns." }
+            "acceptedAnswer": { "@type": "Answer", "text": "The F1 Wire is an independent Formula 1 media hub publishing serialized 16:9 documentary dossiers, daily 9:16 Shorts, and technical breakdowns." }
           },
           {
             "@type": "Question",
             "name": "Which episodes are live right now?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Launch Episode 01 (The Mercedes Mutiny), Launch Episode 02 (The Rival Ambush), and Series 1 Episode 01 of The 2027 Reset (The 58/42 Flip) are live on YouTube at @TheF1Wire." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Launch Episode 01 (The Mercedes Mutiny), Launch Episode 02 (The Rival Ambush), Series 1 Episode 01 of The 2027 Reset (The 58/42 Flip), and the Season 2026 Short teaser are live on YouTube at @TheF1Wire." }
           },
           {
             "@type": "Question",
             "name": "How do I get notified when queued episodes drop?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Click Notify me on any queued episode card or subscribe to the Wire Dispatch at the bottom of the page." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Click Notify me on any queued episode card or subscribe to the Wire Dispatch below." }
           }
         ]
       }
@@ -269,7 +279,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 0.88rem;
       color: var(--muted);
     }
@@ -625,6 +635,21 @@
     }
     .copy-btn:hover, .notify-btn:hover { text-decoration: underline; }
 
+    /* Shorts Strip */
+    .shorts-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .shorts-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .shorts-card p { color: var(--muted); font-size: 0.92rem; max-width: 640px; }
+
     /* Briefing Notes */
     .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .note-card {
@@ -752,13 +777,13 @@
       <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 01:</strong> The Mercedes Mutiny (4:36)</div>
       <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 02:</strong> The Rival Ambush (4:36)</div>
       <div class="ticker-item"><span class="tag-merc">SERIES 01</span> <strong>2027 Reset Ep. 1:</strong> The 58/42 Flip (4:22)</div>
-      <div class="ticker-item"><span class="tag-merc">QUEUED</span> <strong>EP 03:</strong> The Wind Tunnel Gamble &bull; Dec 30</div>
-      <div class="ticker-item"><span class="tag-live">QUEUED</span> <strong>EP 04:</strong> 2026 Power Unit Wars &bull; Dec 31</div>
+      <div class="ticker-item"><span class="tag-merc">SHORT</span> <strong>Season 2026 Teaser:</strong> Watch on YouTube Shorts</div>
+      <div class="ticker-item"><span class="tag-live">QUEUED</span> <strong>EP 03:</strong> The Wind Tunnel Gamble &bull; Dec 30</div>
       <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 01:</strong> The Mercedes Mutiny (4:36)</div>
       <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 02:</strong> The Rival Ambush (4:36)</div>
       <div class="ticker-item"><span class="tag-merc">SERIES 01</span> <strong>2027 Reset Ep. 1:</strong> The 58/42 Flip (4:22)</div>
-      <div class="ticker-item"><span class="tag-merc">QUEUED</span> <strong>EP 03:</strong> The Wind Tunnel Gamble &bull; Dec 30</div>
-      <div class="ticker-item"><span class="tag-live">QUEUED</span> <strong>EP 04:</strong> 2026 Power Unit Wars &bull; Dec 31</div>
+      <div class="ticker-item"><span class="tag-merc">SHORT</span> <strong>Season 2026 Teaser:</strong> Watch on YouTube Shorts</div>
+      <div class="ticker-item"><span class="tag-live">QUEUED</span> <strong>EP 03:</strong> The Wind Tunnel Gamble &bull; Dec 30</div>
     </div>
   </div>
 
@@ -773,9 +798,9 @@
       <div class="nav-links">
         <a href="#dossiers">Launch Series</a>
         <a href="#reset-2027">2027 Reset</a>
+        <a href="#shorts">Shorts</a>
         <a href="#notes">Briefings</a>
         <a href="#channels">Channels</a>
-        <a href="#faq">FAQ</a>
       </div>
       <div class="nav-actions">
         <a href="#dispatch" class="btn btn-ghost">Dispatch</a>
@@ -786,6 +811,7 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#dossiers">Launch Series</a>
       <a href="#reset-2027">2027 Reset</a>
+      <a href="#shorts">Shorts</a>
       <a href="#notes">Briefings</a>
       <a href="#channels">Channels</a>
       <a href="#faq">FAQ</a>
@@ -1004,6 +1030,20 @@
       </div>
     </section>
 
+    <!-- Shorts & Teasers -->
+    <section id="shorts">
+      <div class="container">
+        <div class="shorts-card">
+          <div>
+            <div class="sec-kicker">9:16 Vertical Feed</div>
+            <h3>Season 2026 Official Teaser &amp; Daily Shorts</h3>
+            <p>Fast paddock briefs, telemetry clips, and documentary hooks formatted for mobile discovery—then routed back to full 16:9 dossiers.</p>
+          </div>
+          <a href="https://www.youtube.com/shorts/jbHB5T-SJwk" target="_blank" rel="noopener noreferrer" class="btn btn-merc">Watch Teaser Short &nearr;</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Indexable Written Briefings -->
     <section id="notes">
       <div class="container">
@@ -1082,7 +1122,7 @@
           <a href="https://www.tiktok.com/@thef1wire" target="_blank" rel="noopener noreferrer" class="channel-tile"><div><strong>TikTok</strong><span>@thef1wire</span></div><span class="mono">&nearr;</span></a>
           <a href="https://www.threads.net/@thef1wire" target="_blank" rel="noopener noreferrer" class="channel-tile"><div><strong>Threads</strong><span>@thef1wire</span></div><span class="mono">&nearr;</span></a>
           <a href="https://x.com/TheF1WireCom" target="_blank" rel="noopener noreferrer" class="channel-tile"><div><strong>X / Twitter</strong><span>@TheF1WireCom</span></div><span class="mono">&nearr;</span></a>
-          <a href="https://www.facebook.com/share/1AQkJanBQn/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="channel-tile"><div><strong>Facebook</strong><span>The F1 Wire</span></div><span class="mono">&nearr;</span></a>
+          <a href="https://www.facebook.com/share/1AQkJanBQn/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="channel-tile"><div><strong>Facebook</strong><span>Share Link (Vanity Pending)</span></div><span class="mono">&nearr;</span></a>
         </div>
       </div>
     </section>
@@ -1103,7 +1143,7 @@
           </details>
           <details>
             <summary>Which episodes are live right now?</summary>
-            <p>Launch Episode 01 (The Mercedes Mutiny), Launch Episode 02 (The Rival Ambush), and Series 1 Episode 01 of The 2027 Reset (The 58/42 Flip) are live on YouTube.</p>
+            <p>Launch Episode 01 (The Mercedes Mutiny), Launch Episode 02 (The Rival Ambush), Series 1 Episode 01 of The 2027 Reset (The 58/42 Flip), and the Season 2026 teaser Short are live on YouTube.</p>
           </details>
           <details>
             <summary>How do I get notified when queued episodes drop?</summary>
@@ -1120,7 +1160,7 @@
           <div class="sec-kicker">Weekly Briefing</div>
           <h2>Get the Wire Dispatch</h2>
           <p>One sharp Formula 1 breakdown per race week—no recycled press-release fluff.</p>
-          <form class="dispatch-form" id="dispatchForm" data-endpoint="">
+          <form class="dispatch-form" id="dispatchForm">
             <label for="emailInput" class="skip-link">Email address</label>
             <input type="email" id="emailInput" placeholder="you@domain.com" required />
             <input type="hidden" id="topicInput" name="topic" value="Weekly Dispatch" />
@@ -1138,14 +1178,16 @@
       <div class="footer-nav">
         <a href="#dossiers">Launch Series</a>
         <a href="#reset-2027">2027 Reset</a>
+        <a href="#shorts">Shorts</a>
         <a href="#notes">Briefings</a>
-        <a href="#channels">Channels</a>
         <a href="mailto:contact@thef1wire.com">contact@thef1wire.com</a>
       </div>
     </div>
   </footer>
 
   <script>
+    const DISPATCH_ENDPOINT = ''; // Paste Formspree, Buttondown, or Beehiiv endpoint URL here
+
     const menuToggle = document.getElementById('menuToggle');
     const mobileDrawer = document.getElementById('mobileDrawer');
     menuToggle.addEventListener('click', () => {
@@ -1160,12 +1202,6 @@
     const watchLink = document.getElementById('monitorWatchLink');
     const heroWatchBtn = document.getElementById('heroWatchBtn');
     const heroSeriesBtn = document.getElementById('heroSeriesBtn');
-
-    let currentVideo = {
-      id: 'fnKM36aZULY',
-      img: 'ep1-mercedes-mutiny.jpg',
-      title: 'The Mercedes Mutiny — The F1 Wire Episode 1'
-    };
 
     function mountEmbed(id, title) {
       stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
@@ -1182,21 +1218,18 @@
       chip.addEventListener('click', () => {
         chips.forEach((c) => c.classList.remove('active'));
         chip.classList.add('active');
-        currentVideo = {
-          id: chip.dataset.id,
-          img: chip.dataset.img,
-          title: chip.textContent.trim()
-        };
+        const id = chip.dataset.id;
+        const title = chip.textContent.trim();
         titleEl.innerHTML = chip.dataset.title;
         metaEl.innerHTML = chip.dataset.meta;
-        const watchUrl = `https://www.youtube.com/watch?v=${currentVideo.id}`;
+        const watchUrl = `https://www.youtube.com/watch?v=${id}`;
         watchLink.href = watchUrl;
         heroWatchBtn.href = watchUrl;
         heroWatchBtn.innerHTML = chip.dataset.cta;
         heroSeriesBtn.href = chip.dataset.seriesTarget;
         heroSeriesBtn.innerHTML = chip.dataset.seriesLabel;
 
-        stage.innerHTML = `<button type="button" class="facade-btn" id="facadePlayBtn" data-id="${currentVideo.id}" data-title="${currentVideo.title}" aria-label="Play ${currentVideo.title}"><img src="${currentVideo.img}" width="1280" height="720" alt="${currentVideo.title}" /><div class="facade-play"><span class="facade-circle" aria-hidden="true">&#9654;</span><span class="facade-caption">Load YouTube Player</span></div></button>`;
+        stage.innerHTML = `<button type="button" class="facade-btn" id="facadePlayBtn" data-id="${id}" data-title="${title}" aria-label="Play ${title}"><img src="${chip.dataset.img}" width="1280" height="720" alt="${title}" /><div class="facade-play"><span class="facade-circle" aria-hidden="true">&#9654;</span><span class="facade-caption">Load YouTube Player</span></div></button>`;
         bindFacade();
       });
     });
@@ -1239,18 +1272,16 @@
       });
     });
 
-    const dispatchForm = document.getElementById('dispatchForm');
-    dispatchForm.addEventListener('submit', async (e) => {
+    document.getElementById('dispatchForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = emailInput.value.trim();
       if (!email) return;
 
       const payload = { email, topic: topicInput.value || 'Weekly Dispatch', source: 'thef1wire.com' };
-      const endpoint = dispatchForm.dataset.endpoint;
 
-      if (endpoint) {
+      if (DISPATCH_ENDPOINT) {
         try {
-          const res = await fetch(endpoint, {
+          const res = await fetch(DISPATCH_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(payload)
@@ -1266,7 +1297,7 @@
           saved.push({ ...payload, ts: new Date().toISOString() });
           localStorage.setItem('f1wire_dispatch', JSON.stringify(saved));
         } catch {}
-        toast.textContent = `Logged ${email} for ${payload.topic}. Add a form endpoint to sync remotely.`;
+        toast.textContent = `Logged ${email} for ${payload.topic}. Set DISPATCH_ENDPOINT in index.html to sync remotely.`;
       }
       emailInput.value = '';
       topicInput.value = 'Weekly Dispatch';
