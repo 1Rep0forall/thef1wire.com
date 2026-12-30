@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The 58/42 Flip — 2027 F1 Engine Rules Explained | The F1 Wire</title>
-  <meta name="description" content="Why F1 rewrote its 2027 power unit rules: 58/42 ICE-to-battery split, 3,150 MJ/h fuel flow, 300kW MGU-K baseline, and 290km race distance." />
+  <meta name="description" content="Full breakdown of The 58/42 Flip (2027 Reset Ep. 01): 58/42 ICE-to-battery split, 3,150 MJ/h fuel flow, 300kW MGU-K baseline, and 290km race distances." />
   <link rel="canonical" href="https://thef1wire.com/episodes/58-42-flip.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="video.other" />
   <meta property="og:url" content="https://thef1wire.com/episodes/58-42-flip.html" />
   <meta property="og:title" content="The 58/42 Flip — The F1 Wire (2027 Reset Ep. 01)" />
   <meta property="og:description" content="How energy deployment limits and super-clipping forced F1’s 2027 power-unit reset." />
-  <meta property="og:image" content="https://thef1wire.com/s1-ep1-58-42-flip.jpg" />
+  <meta property="og:image" content="https://thef1wire.com/images/s1-ep1-58-42-flip.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@TheF1WireCom" />
+  <meta name="twitter:image" content="https://thef1wire.com/images/s1-ep1-58-42-flip.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -22,7 +23,7 @@
     "description": "Formula 1's hybrid future hit an immediate roadblock, forcing the FIA to pull back battery power and increase internal combustion energy.",
     "uploadDate": "2026-12-29",
     "duration": "PT4M22S",
-    "thumbnailUrl": ["https://thef1wire.com/s1-ep1-58-42-flip.jpg", "https://i.ytimg.com/vi/5-VnDJxDhv8/maxresdefault.jpg"],
+    "thumbnailUrl": ["https://thef1wire.com/images/s1-ep1-58-42-flip.jpg", "https://i.ytimg.com/vi/5-VnDJxDhv8/maxresdefault.jpg"],
     "contentUrl": "https://www.youtube.com/watch?v=5-VnDJxDhv8",
     "embedUrl": "https://www.youtube.com/embed/5-VnDJxDhv8"
   }
@@ -33,7 +34,7 @@
   <style>
     :root { --bg:#080a0f; --surface:#10141d; --border:rgba(255,255,255,.09); --text:#f5f7fa; --muted:#98a2b3; --red:#ff1e14; --merc:#00d2be; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.7; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.75; }
     h1,h2,.brand { font-family:'Space Grotesk',sans-serif; }
     .mono { font-family:'JetBrains Mono',monospace; }
     a { color:inherit; text-decoration:none; }
@@ -46,16 +47,21 @@
     header { padding:48px 0 24px; }
     .kicker { color:var(--merc); font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; }
     h1 { font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.08; margin-bottom:14px; }
-    .player { aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--border); margin:24px 0 32px; background:#050609; }
+    .hero-cover { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:14px; border:1px solid var(--border); margin-bottom:20px; }
+    .player { aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--border); margin:16px 0 32px; background:#050609; }
     .player iframe { width:100%; height:100%; border:0; }
     article p { color:var(--muted); margin-bottom:18px; font-size:1.02rem; }
-    article h2 { font-size:1.35rem; margin:28px 0 10px; color:var(--text); }
+    article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--text); }
+    .transcript-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin:24px 0; }
+    .transcript-box p { font-size:.96rem; margin-bottom:14px; }
+    .transcript-box p:last-child { margin-bottom:0; }
     .timestamps { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 24px; margin:28px 0; }
-    .timestamps li { list-style:none; padding:6px 0; border-bottom:1px solid var(--border); font-size:.92rem; color:var(--muted); }
+    .timestamps li { list-style:none; padding:8px 0; border-bottom:1px solid var(--border); font-size:.92rem; color:var(--muted); }
     .timestamps li:last-child { border-bottom:0; }
     .timestamps span { color:var(--merc); margin-right:12px; font-weight:700; }
     .next-row { display:flex; gap:12px; flex-wrap:wrap; margin:36px 0 64px; }
     .btn-ghost { background:var(--surface); border:1px solid var(--border); }
+    footer { border-top:1px solid var(--border); padding:28px 0; color:var(--muted); font-size:.86rem; }
   </style>
 </head>
 <body>
@@ -66,16 +72,30 @@
       <h1>The 58/42 Flip: Why F1 Had to Rewrite Its 2027 Engine Rules</h1>
       <p style="color:var(--muted);">Published Dec 29, 2026 &bull; Fuel flow, MGU-K ceilings, and 290 km race distance adjustments.</p>
     </header>
+    <img src="https://thef1wire.com/images/s1-ep1-58-42-flip.jpg" width="1280" height="720" alt="The 58/42 Flip documentary cover art" class="hero-cover" />
     <div class="player"><iframe src="https://www.youtube.com/embed/5-VnDJxDhv8" title="The 58/42 Flip" allowfullscreen></iframe></div>
     <article>
-      <p>Aggressive battery harvesting and mid-lap lifting forced Formula 1 regulators to rebalance its hybrid architecture ahead of 2027, shifting energy weighting back toward internal combustion.</p>
+      <p>Aggressive battery harvesting and mid-straight lifting forced Formula 1 regulators to rebalance its hybrid architecture ahead of 2027, shifting energy weighting back toward internal combustion. Episode 01 of <em>The 2027 Reset</em> unpacks why the original electrical assumptions strained trackside racing and how the FIA re-anchored the formula.</p>
+
       <h2>The Numbers Behind the Reset</h2>
-      <p>Fuel energy flow rises 5% to 3,150 MJ/h while baseline MGU-K deployment steps down to 300kW (with higher harvesting ceilings and overtake-mode exceptions), allowing teams to carry over tank packaging while trimming standard race distance to 290km (260km at Monaco).</p>
+      <p>Under the revised 58/42 weighting, fuel energy flow increases 5% to 3,150 MJ/h while baseline MGU-K deployment steps down to 300kW (subject to harvesting caps and overtake-mode exceptions). That shift lets power-unit manufacturers preserve tank packaging continuity while reducing standard Grand Prix race distance to 290km (260km at Monaco).</p>
+      <p>When electrical deployment is pushed too high on fast, drag-limited circuits, drivers run out of deployable energy before the braking zone—producing unnatural lift-and-coast behavior that frustrates both engineers and spectators.</p>
+
+      <h2>Packaging, Parity, and Development Risk</h2>
+      <p>Rebalancing the split also changes where convergence happens. Higher combustion relevance rewards thermal efficiency, ignition control, and sustainable-fuel combustion mapping, while manufacturers still have to protect battery state-of-charge across consecutive qualifying and race laps.</p>
+
+      <h2>Cleaned Dossier Breakdown &amp; Key Beats</h2>
+      <div class="transcript-box">
+        <p><strong>Opening Thesis:</strong> Regulatory math looks clean on paper until lap-telemetry simulations expose energy clipping on high-speed sectors.</p>
+        <p><strong>Rule-Book Adjustment:</strong> Moving from an electric-heavy ceiling to a 58/42 split restores throttle authenticity without abandoning hybrid relevance.</p>
+        <p><strong>Closing Takeaway:</strong> Teams that adapt energy-management maps early will turn a rule-book compromise into a clean 2027 advantage.</p>
+      </div>
+
       <ul class="timestamps">
-        <li><span class="mono">00:01</span>Battery depletion &amp; lifting penalties</li>
-        <li><span class="mono">01:36</span>Fuel flow bump &amp; 58/42 power math</li>
-        <li><span class="mono">02:46</span>290km race distance &amp; carryover tanks</li>
-        <li><span class="mono">03:17</span>PU parity &amp; upgrade allowances</li>
+        <li><span class="mono">00:01</span>Battery depletion, super-clipping, and lifting penalties</li>
+        <li><span class="mono">01:36</span>Fuel flow bump to 3,150 MJ/h and 58/42 power math</li>
+        <li><span class="mono">02:46</span>290km race distance and carryover tank packaging</li>
+        <li><span class="mono">03:17</span>Power-unit parity and upgrade allowances</li>
       </ul>
     </article>
     <div class="next-row">
@@ -84,5 +104,6 @@
       <a href="/" class="btn btn-ghost">Back to Hub</a>
     </div>
   </main>
+  <footer><div class="wrap">Contact: <a href="mailto:Contact@TheF1Wire.com">Contact@TheF1Wire.com</a> &bull; <a href="/sitemap.xml">Sitemap</a></div></footer>
 </body>
 </html>
