@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thef1wire.com/sitemap.xml
