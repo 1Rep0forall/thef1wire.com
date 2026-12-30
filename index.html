@@ -158,18 +158,21 @@
     .metric strong { display:block; font-size:1.12rem; }
     .metric span { font-size:.74rem; color:var(--muted); }
     .monitor { background:var(--surface); border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); overflow:hidden; }
-    .monitor-bar { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:var(--surface-2); border-bottom:1px solid var(--border); font-size:.74rem; color:var(--muted); }
-    .monitor-live { display:inline-flex; align-items:center; gap:7px; color:var(--text); font-weight:600; }
-    .pulse { width:7px; height:7px; border-radius:50%; background:var(--red); }
+    .monitor-bar { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:var(--surface-2); border-bottom:1px solid var(--border); font-size:.74rem; color:var(--muted); gap:12px; }
+    .monitor-live { display:inline-flex; align-items:center; gap:7px; color:var(--text); font-weight:600; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .pulse { width:7px; height:7px; border-radius:50%; background:var(--red); flex-shrink:0; }
     .monitor-stage { position:relative; aspect-ratio:16/9; background:#050609; }
     .facade-btn { position:relative; width:100%; height:100%; padding:0; border:0; background:#050609; cursor:pointer; display:block; }
     .facade-btn img,.monitor-stage iframe { width:100%; height:100%; object-fit:cover; border:0; display:block; }
     .facade-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle,rgba(8,10,15,.22),rgba(8,10,15,.55)); }
     .facade-circle { width:68px; height:68px; border-radius:50%; background:var(--red); color:#fff; font-size:1.35rem; display:grid; place-items:center; box-shadow:0 12px 32px rgba(255,30,20,.45); }
     .monitor-footer { padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .monitor-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .monitor-tabs { display:flex; gap:8px; flex-wrap:wrap; }
     .tab-chip { padding:6px 11px; border-radius:6px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:.76rem; font-weight:600; cursor:pointer; }
     .tab-chip.active,.tab-chip:hover { border-color:var(--merc); color:var(--text); background:var(--merc-soft); }
+    .chain-toggle { padding:6px 10px; border-radius:6px; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--merc); font-size:.74rem; font-weight:700; cursor:pointer; }
+    .chain-toggle[aria-pressed="false"] { border-color:var(--border); color:var(--muted); background:transparent; }
     section { padding:72px 0; }
     .sec-head { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:28px; }
     .sec-kicker { font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--merc); margin-bottom:6px; }
@@ -251,8 +254,11 @@
         </div>
         <div class="monitor-stage" id="monitorStage"></div>
         <div class="monitor-footer">
-          <div class="monitor-tabs" id="monitorTabs"></div>
-          <a id="monitorWatchLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-merc">Open on YouTube &nearr;</a>
+          <div class="monitor-controls">
+            <div class="monitor-tabs" id="monitorTabs"></div>
+            <button type="button" class="chain-toggle" id="chainToggle" aria-pressed="true">Auto-Chain: ON</button>
+          </div>
+          <a id="monitorWatchLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-merc">Open Playlist &nearr;</a>
         </div>
       </div>
     </div></header>
@@ -321,6 +327,7 @@
         kicker: 'Launch Rollout',
         title: '5-Part Launch Series',
         seriesJumpLabel: 'Launch Series ↓',
+        playlistId: 'PLf8tGK42ZGVg',
         playlistUrl: 'https://www.youtube.com/playlist?list=PLf8tGK42ZGVg',
         playlistLabel: 'Playlist ↗',
         episodes: [
@@ -337,6 +344,7 @@
         kicker: 'Series 01',
         title: 'The 2027 Reset',
         seriesJumpLabel: '2027 Reset Series ↓',
+        playlistId: 'PLJoX6RLd7zHc',
         playlistUrl: 'https://www.youtube.com/playlist?list=PLJoX6RLd7zHc',
         playlistLabel: '2027 Reset Playlist ↗',
         episodes: [
@@ -349,9 +357,11 @@
       }
     ];
 
-    const allEpisodes = VIDEO_CATALOG.flatMap((s) => s.episodes.map((ep) => ({ ...ep, series: s })));
+    const allEpisodes = VIDEO_CATALOG.flatMap((s, sIdx) =>
+      s.episodes.map((ep, eIdx) => ({ ...ep, series: s, seriesIndex: sIdx, episodeIndex: eIdx }))
+    );
     const liveEpisodes = allEpisodes.filter((ep) => ep.status === 'live');
-    const featuredEpisodes = liveEpisodes.filter((ep) => ep.featured);
+    const playbackQueue = liveEpisodes.filter((ep) => ep.youtubeId);
 
     const navHtml = VIDEO_CATALOG.map((s) => `<a href="#${s.id}">${s.navLabel}</a>`).join('') + `<a href="#shorts">Shorts</a><a href="#channels">Channels</a>`;
     document.getElementById('navLinks').innerHTML = navHtml;
@@ -398,6 +408,7 @@
       return `<section id="${series.id}"><div class="container"><div class="sec-head"><div><div class="sec-kicker">${series.kicker}</div><h2 class="sec-title">${series.title}</h2></div><div class="filter-row" data-series-filter="${series.id}"><button type="button" class="filter-btn active" data-filter="all">All (${total})</button><button type="button" class="filter-btn" data-filter="live">Live Now (${liveCount})</button><button type="button" class="filter-btn" data-filter="queued">Queued (${queuedCount})</button>${series.playlistUrl ? `<a href="${series.playlistUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${series.playlistLabel}</a>` : ''}</div></div><div class="cards-5">${series.episodes.map((ep) => renderCard(ep, series)).join('')}</div></div></section>`;
     }).join('');
 
+    // YouTube IFrame API playlist-to-playlist auto-chain
     const stage = document.getElementById('monitorStage');
     const titleEl = document.getElementById('monitorTitle');
     const metaEl = document.getElementById('monitorMeta');
@@ -405,41 +416,126 @@
     const heroWatchBtn = document.getElementById('heroWatchBtn');
     const heroSeriesBtn = document.getElementById('heroSeriesBtn');
     const tabsContainer = document.getElementById('monitorTabs');
+    const chainToggle = document.getElementById('chainToggle');
 
-    function loadFacade(ep) {
-      titleEl.innerHTML = `${ep.code.toUpperCase()} &mdash; ${ep.title}`;
-      metaEl.innerHTML = `${ep.duration ? `${ep.duration} &bull; ` : ''}${ep.date.toUpperCase()}`;
-      watchLink.href = `https://www.youtube.com/watch?v=${ep.youtubeId}`;
-      heroWatchBtn.href = ep.page || `https://www.youtube.com/watch?v=${ep.youtubeId}`;
-      heroWatchBtn.innerHTML = `Read &amp; Watch ${ep.code} &rarr;`;
-      heroSeriesBtn.href = `#${ep.series.id}`;
-      heroSeriesBtn.textContent = ep.series.seriesJumpLabel;
+    let ytApiReady = false;
+    let ytPlayer = null;
+    let currentQueueIdx = 0;
+    let autoChainEnabled = true;
 
-      stage.innerHTML = `<button type="button" class="facade-btn" id="facadePlayBtn" data-id="${ep.youtubeId}" data-title="${ep.title}" aria-label="Play ${ep.title}"><img src="${ep.img}" width="1280" height="720" alt="${ep.title} cover" /><div class="facade-play"><span class="facade-circle">&#9654;</span></div></button>`;
-      document.getElementById('facadePlayBtn').addEventListener('click', (e) => {
-        const b = e.currentTarget;
-        stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${b.dataset.id}?autoplay=1" title="${b.dataset.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    const ytTag = document.createElement('script');
+    ytTag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytTag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+    };
+
+    function getNextQueueIndex(idx) {
+      if (!playbackQueue.length) return -1;
+      return (idx + 1) % playbackQueue.length;
+    }
+
+    function syncMonitorChrome(item) {
+      const nextItem = playbackQueue[getNextQueueIndex(currentQueueIdx)];
+      titleEl.innerHTML = `${item.code.toUpperCase()} &mdash; ${item.title}`;
+      metaEl.innerHTML = [
+        item.duration,
+        item.date.toUpperCase(),
+        autoChainEnabled && nextItem ? `NEXT: ${nextItem.series.navLabel} ${nextItem.code}` : null
+      ].filter(Boolean).join(' &bull; ');
+
+      watchLink.href = item.series.playlistUrl || `https://www.youtube.com/watch?v=${item.youtubeId}`;
+      heroWatchBtn.href = item.page || `https://www.youtube.com/watch?v=${item.youtubeId}`;
+      heroWatchBtn.innerHTML = `Read &amp; Watch ${item.code} &rarr;`;
+      heroSeriesBtn.href = `#${item.series.id}`;
+      heroSeriesBtn.textContent = item.series.seriesJumpLabel;
+
+      tabsContainer.querySelectorAll('.tab-chip').forEach((chip) => {
+        chip.classList.toggle('active', Number(chip.dataset.queueIdx) === currentQueueIdx);
       });
     }
 
-    tabsContainer.innerHTML = featuredEpisodes.map((ep, idx) => `<button type="button" class="tab-chip ${idx === 0 ? 'active' : ''}" data-idx="${idx}">${ep.shortTab || ep.code}</button>`).join('');
-    if (featuredEpisodes.length) loadFacade(featuredEpisodes[0]);
-    tabsContainer.querySelectorAll('.tab-chip').forEach((chip) => chip.addEventListener('click', () => {
-      tabsContainer.querySelectorAll('.tab-chip').forEach((c) => c.classList.remove('active'));
-      chip.classList.add('active');
-      loadFacade(featuredEpisodes[Number(chip.dataset.idx)]);
-    }));
+    function mountPlayer(queueIdx, autoplay) {
+      const item = playbackQueue[queueIdx];
+      if (!item) return;
+      currentQueueIdx = queueIdx;
+      syncMonitorChrome(item);
 
-    document.querySelectorAll('[data-series-filter]').forEach((group) => {
-      const sectionEl = document.getElementById(group.dataset.seriesFilter);
-      group.querySelectorAll('.filter-btn').forEach((btn) => btn.addEventListener('click', () => {
-        group.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        sectionEl.querySelectorAll('.dossier-card').forEach((c) => c.classList.toggle('hidden-card', f !== 'all' && c.dataset.status !== f));
-      }));
+      if (!ytApiReady || !window.YT || !window.YT.Player) {
+        stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=${autoplay ? 1 : 0}&rel=0" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        return;
+      }
+
+      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.loadVideoById({ videoId: item.youtubeId, suggestedQuality: 'hd1080' });
+        return;
+      }
+
+      stage.innerHTML = '<div id="ytPlayerHost"></div>';
+      ytPlayer = new window.YT.Player('ytPlayerHost', {
+        videoId: item.youtubeId,
+        playerVars: { autoplay: autoplay ? 1 : 0, rel: 0, modestbranding: 1 },
+        events: {
+          onStateChange: (event) => {
+            if (event.data === window.YT.PlayerState.ENDED && autoChainEnabled) {
+              const nextIdx = getNextQueueIndex(currentQueueIdx);
+              if (nextIdx !== -1) mountPlayer(nextIdx, true);
+            }
+          },
+          onError: () => {
+            if (autoChainEnabled) {
+              const nextIdx = getNextQueueIndex(currentQueueIdx);
+              if (nextIdx !== -1) mountPlayer(nextIdx, true);
+            }
+          }
+        }
+      });
+    }
+
+    function loadFacade(ep) {
+      const idx = playbackQueue.findIndex((x) => x.youtubeId === ep.youtubeId);
+      currentQueueIdx = idx >= 0 ? idx : 0;
+      const current = playbackQueue[currentQueueIdx] || ep;
+      syncMonitorChrome(current);
+
+      stage.innerHTML = `<button type="button" class="facade-btn" id="facadePlayBtn" aria-label="Play ${current.title}"><img src="${current.img}" width="1280" height="720" alt="${current.title} cover" /><div class="facade-play"><span class="facade-circle">&#9654;</span></div></button>`;
+      document.getElementById('facadePlayBtn').addEventListener('click', () => mountPlayer(currentQueueIdx, true));
+    }
+
+    tabsContainer.innerHTML = playbackQueue.map((ep, idx) =>
+      `<button type="button" class="tab-chip ${idx === 0 ? 'active' : ''}" data-queue-idx="${idx}">${ep.shortTab || ep.code}</button>`
+    ).join('');
+
+    if (playbackQueue.length) loadFacade(playbackQueue[0]);
+
+    tabsContainer.querySelectorAll('.tab-chip').forEach((chip) => {
+      chip.addEventListener('click', () => mountPlayer(Number(chip.dataset.queueIdx), true));
     });
 
+    chainToggle.addEventListener('click', () => {
+      autoChainEnabled = !autoChainEnabled;
+      chainToggle.setAttribute('aria-pressed', String(autoChainEnabled));
+      chainToggle.textContent = `Auto-Chain: ${autoChainEnabled ? 'ON' : 'OFF'}`;
+      if (playbackQueue[currentQueueIdx]) syncMonitorChrome(playbackQueue[currentQueueIdx]);
+    });
+
+    // Per-series filters
+    document.querySelectorAll('[data-series-filter]').forEach((group) => {
+      const sectionEl = document.getElementById(group.dataset.seriesFilter);
+      group.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          sectionEl.querySelectorAll('.dossier-card').forEach((c) => {
+            c.classList.toggle('hidden-card', f !== 'all' && c.dataset.status !== f);
+          });
+        });
+      });
+    });
+
+    // Mobile nav
     const menuToggle = document.getElementById('menuToggle');
     const mobileDrawer = document.getElementById('mobileDrawer');
     menuToggle.addEventListener('click', () => {
@@ -447,6 +543,7 @@
       menuToggle.setAttribute('aria-expanded', String(open));
     });
 
+    // Copy URL, Notify Me, Dispatch form
     const toast = document.getElementById('dispatchToast');
     const topicInput = document.getElementById('topicInput');
     const emailInput = document.getElementById('emailInput');
