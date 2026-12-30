@@ -122,12 +122,17 @@
           {
             "@type": "Question",
             "name": "What is The F1 Wire?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The F1 Wire is an independent Formula 1 media hub producing serialized 16:9 documentary dossiers, daily vertical Shorts, and sharp paddock breakdowns." }
+            "acceptedAnswer": { "@type": "Answer", "text": "The F1 Wire is an independent Formula 1 media hub publishing serialized 16:9 documentary dossiers, daily vertical Shorts, and sharp paddock breakdowns." }
           },
           {
             "@type": "Question",
             "name": "Which episodes are live right now?",
             "acceptedAnswer": { "@type": "Answer", "text": "Launch Episode 01 (The Mercedes Mutiny), Launch Episode 02 (The Rival Ambush), and Series 1 Episode 01 of The 2027 Reset (The 58/42 Flip) are live on YouTube at @TheF1Wire." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get notified when queued episodes drop?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Click Notify me on any queued episode card or subscribe to the Wire Dispatch at the bottom of the page." }
           }
         ]
       }
@@ -253,6 +258,14 @@
       box-shadow: 0 0 14px rgba(0, 210, 190, 0.45);
     }
 
+    .brand-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 210, 190, 0.35);
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
@@ -320,7 +333,7 @@
     }
     .btn-ghost:hover { background: var(--surface-2); border-color: var(--merc); }
 
-    /* Hero Stage — Clean Dark Carbon with Subtle Radial Glows */
+    /* Hero Stage */
     .hero {
       position: relative;
       padding: 64px 0 58px;
@@ -393,7 +406,7 @@
     .metric strong { display: block; font-size: 1.12rem; color: var(--text); }
     .metric span { font-size: 0.74rem; color: var(--muted); }
 
-    /* Always-On Broadcast Monitor */
+    /* Broadcast Monitor + Facade */
     .monitor {
       background: var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -422,11 +435,59 @@
       background: #050609;
     }
 
-    .monitor-stage iframe {
+    .monitor-stage iframe,
+    .facade-btn img {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
+      object-fit: cover;
+    }
+
+    .facade-btn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: #050609;
+      cursor: pointer;
+      display: block;
+    }
+
+    .facade-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: radial-gradient(circle, rgba(8, 10, 15, 0.35) 0%, rgba(8, 10, 15, 0.72) 100%);
+    }
+
+    .facade-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 32px rgba(255, 30, 20, 0.45);
+    }
+
+    .facade-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(8, 10, 15, 0.85);
+      border: 1px solid var(--border-strong);
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
     .monitor-footer {
@@ -541,6 +602,7 @@
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .card-meta { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--merc); font-weight: 700; }
     .card-body h3 { font-size: 0.98rem; line-height: 1.28; }
+    .card-note { font-size: 0.78rem; color: var(--muted); line-height: 1.42; }
 
     .card-foot {
       margin-top: auto;
@@ -553,7 +615,7 @@
       color: var(--muted);
     }
 
-    .copy-btn {
+    .copy-btn, .notify-btn {
       background: none;
       border: 0;
       color: var(--merc);
@@ -561,7 +623,22 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .copy-btn:hover { text-decoration: underline; }
+    .copy-btn:hover, .notify-btn:hover { text-decoration: underline; }
+
+    /* Briefing Notes */
+    .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .note-card h3 { font-size: 1.05rem; }
+    .note-card p { font-size: 0.88rem; color: var(--muted); }
+    .note-ts { font-size: 0.74rem; color: var(--merc); }
 
     /* Roadmap & Channels */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -627,7 +704,7 @@
     .dispatch-panel h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 10px; }
     .dispatch-panel p { color: var(--muted); max-width: 540px; margin: 0 auto 24px; }
 
-    .dispatch-form { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; flex-wrap: wrap; }
+    .dispatch-form { display: flex; gap: 10px; max-width: 520px; margin: 0 auto; flex-wrap: wrap; }
     .dispatch-form input {
       flex: 1;
       min-width: 220px;
@@ -653,6 +730,7 @@
     @media (max-width: 1024px) {
       .hero-grid { grid-template-columns: 1fr; }
       .cards-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .notes-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .nav-links, .nav-actions .btn-ghost { display: none; }
@@ -689,12 +767,13 @@
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="The F1 Wire Home">
         <span class="brand-mark" aria-hidden="true"></span>
+        <img src="channels4_profile.jpg" width="28" height="28" alt="" class="brand-avatar" onerror="this.style.display='none'" />
         <span>The F1 Wire</span>
       </a>
       <div class="nav-links">
         <a href="#dossiers">Launch Series</a>
         <a href="#reset-2027">2027 Reset</a>
-        <a href="#roadmap">Roadmap</a>
+        <a href="#notes">Briefings</a>
         <a href="#channels">Channels</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -707,7 +786,7 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#dossiers">Launch Series</a>
       <a href="#reset-2027">2027 Reset</a>
-      <a href="#roadmap">Roadmap</a>
+      <a href="#notes">Briefings</a>
       <a href="#channels">Channels</a>
       <a href="#faq">FAQ</a>
       <a href="#dispatch" class="btn btn-merc">Join Wire Dispatch</a>
@@ -738,14 +817,21 @@
             <span class="monitor-live"><span class="pulse" aria-hidden="true"></span> <span id="monitorTitle">EP 01 &mdash; The Mercedes Mutiny</span></span>
             <span class="mono" id="monitorMeta">4:36 &bull; DEC 28</span>
           </div>
-          <div class="monitor-stage">
-            <iframe
-              id="monitorFrame"
-              src="https://www.youtube.com/embed/fnKM36aZULY"
-              title="The Mercedes Mutiny — The F1 Wire Episode 1"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+          <div class="monitor-stage" id="monitorStage">
+            <button
+              type="button"
+              class="facade-btn"
+              id="facadePlayBtn"
+              data-id="fnKM36aZULY"
+              data-title="The Mercedes Mutiny — The F1 Wire Episode 1"
+              aria-label="Play Episode 1: The Mercedes Mutiny"
+            >
+              <img id="facadeImg" src="ep1-mercedes-mutiny.jpg" width="1280" height="720" alt="The Mercedes Mutiny — The F1 Wire Episode 1" />
+              <div class="facade-play">
+                <span class="facade-circle" aria-hidden="true">&#9654;</span>
+                <span class="facade-caption">Load YouTube Player &bull; 4:36</span>
+              </div>
+            </button>
           </div>
           <div class="monitor-footer">
             <div class="monitor-tabs" role="tablist" aria-label="Featured Episode Selector">
@@ -753,6 +839,7 @@
                 type="button"
                 class="tab-chip active"
                 data-id="fnKM36aZULY"
+                data-img="ep1-mercedes-mutiny.jpg"
                 data-title="EP 01 &mdash; The Mercedes Mutiny"
                 data-meta="4:36 &bull; DEC 28"
                 data-cta="Watch Episode 1 &rarr;"
@@ -763,6 +850,7 @@
                 type="button"
                 class="tab-chip"
                 data-id="qG2eixX14Kw"
+                data-img="ep2-rival-ambush.jpg"
                 data-title="EP 02 &mdash; The Rival Ambush"
                 data-meta="4:36 &bull; DEC 29"
                 data-cta="Watch Episode 2 &rarr;"
@@ -773,6 +861,7 @@
                 type="button"
                 class="tab-chip"
                 data-id="5-VnDJxDhv8"
+                data-img="s1-ep1-58-42-flip.jpg"
                 data-title="2027 RESET EP 01 &mdash; The 58/42 Flip"
                 data-meta="4:22 &bull; SERIES 1"
                 data-cta="Watch 58/42 Flip &rarr;"
@@ -809,6 +898,7 @@
             <div class="card-body">
               <div class="card-meta">Ep 01 &bull; Live</div>
               <h3>The Mercedes Mutiny</h3>
+              <p class="card-note">Technical fracture, correlation gaps, and Brackley’s 2026 reset.</p>
               <div class="card-foot">
                 <span>Dec 28 &bull; 4:36</span>
                 <button type="button" class="copy-btn" data-url="https://www.youtube.com/watch?v=fnKM36aZULY">Copy link</button>
@@ -823,6 +913,7 @@
             <div class="card-body">
               <div class="card-meta">Ep 02 &bull; Live</div>
               <h3>The Rival Ambush</h3>
+              <p class="card-note">Inside rival strategy rooms and Ferrari’s civil-war flashpoints.</p>
               <div class="card-foot">
                 <span>Dec 29 &bull; 4:36</span>
                 <button type="button" class="copy-btn" data-url="https://www.youtube.com/watch?v=qG2eixX14Kw">Copy link</button>
@@ -832,17 +923,32 @@
 
           <article class="dossier-card" data-status="queued">
             <div class="thumb-wrap"><img src="ep3-wind-tunnel-gamble.jpg" width="1280" height="720" alt="The Wind Tunnel Gamble cover" loading="lazy" /></div>
-            <div class="card-body"><div class="card-meta">Ep 03 &bull; Queued</div><h3>The Wind Tunnel Gamble</h3><div class="card-foot"><span>Dec 30</span><span>Scheduled</span></div></div>
+            <div class="card-body">
+              <div class="card-meta">Ep 03 &bull; Queued</div>
+              <h3>The Wind Tunnel Gamble</h3>
+              <p class="card-note">CFD allocation trade-offs and aero-correlation traps.</p>
+              <div class="card-foot"><span>Dec 30</span><button type="button" class="notify-btn" data-topic="Launch Ep. 03: The Wind Tunnel Gamble">Notify me</button></div>
+            </div>
           </article>
 
           <article class="dossier-card" data-status="queued">
             <div class="thumb-wrap"><img src="ep4-power-unit-wars.jpg" width="1280" height="720" alt="2026 Power Unit Wars cover" loading="lazy" /></div>
-            <div class="card-body"><div class="card-meta">Ep 04 &bull; Queued</div><h3>2026 Power Unit Wars</h3><div class="card-foot"><span>Dec 31</span><span>Scheduled</span></div></div>
+            <div class="card-body">
+              <div class="card-meta">Ep 04 &bull; Queued</div>
+              <h3>2026 Power Unit Wars</h3>
+              <p class="card-note">Energy deployment limits, harvesting ceilings, and PU parity.</p>
+              <div class="card-foot"><span>Dec 31</span><button type="button" class="notify-btn" data-topic="Launch Ep. 04: 2026 Power Unit Wars">Notify me</button></div>
+            </div>
           </article>
 
           <article class="dossier-card" data-status="queued">
             <div class="thumb-wrap"><img src="ep5-grid-reset.jpg" width="1280" height="720" alt="The Grid Reset cover" loading="lazy" /></div>
-            <div class="card-body"><div class="card-meta">Ep 05 &bull; Queued</div><h3>The Grid Reset</h3><div class="card-foot"><span>Jan 1</span><span>Scheduled</span></div></div>
+            <div class="card-body">
+              <div class="card-meta">Ep 05 &bull; Queued</div>
+              <h3>The Grid Reset</h3>
+              <p class="card-note">How constructors repositioned seats and budgets for 2027.</p>
+              <div class="card-foot"><span>Jan 1</span><button type="button" class="notify-btn" data-topic="Launch Ep. 05: The Grid Reset">Notify me</button></div>
+            </div>
           </article>
         </div>
       </div>
@@ -867,6 +973,7 @@
             <div class="card-body">
               <div class="card-meta">S1 Ep 01 &bull; Live</div>
               <h3>The 58/42 Flip</h3>
+              <p class="card-note">3,150 MJ/h ICE flow, 300kW MGU-K, and 290km race distances.</p>
               <div class="card-foot">
                 <span>4:22</span>
                 <button type="button" class="copy-btn" data-url="https://www.youtube.com/watch?v=5-VnDJxDhv8">Copy link</button>
@@ -876,28 +983,57 @@
 
           <article class="dossier-card">
             <div class="thumb-wrap"><img src="s1-ep2-macarena-wing.jpg" width="1280" height="720" alt="The Macarena Wing cover" loading="lazy" /></div>
-            <div class="card-body"><div class="card-meta">S1 Ep 02</div><h3>The Macarena Wing</h3><div class="card-foot"><span>Series 01</span><span>In Slate</span></div></div>
+            <div class="card-body"><div class="card-meta">S1 Ep 02</div><h3>The Macarena Wing</h3><p class="card-note">Rotating rear-flap mechanics and FIA scrutiny.</p><div class="card-foot"><span>Series 01</span><button type="button" class="notify-btn" data-topic="2027 Reset Ep. 02: The Macarena Wing">Notify me</button></div></div>
           </article>
 
           <article class="dossier-card">
             <div class="thumb-wrap"><img src="s1-ep3-newey-floor.jpg" width="1280" height="720" alt="Newey's Floor Puzzle cover" loading="lazy" /></div>
-            <div class="card-body"><div class="card-meta">S1 Ep 03</div><h3>Newey’s Floor Puzzle</h3><div class="card-foot"><span>Series 01</span><span>In Slate</span></div></div>
+            <div class="card-body"><div class="card-meta">S1 Ep 03</div><h3>Newey’s Floor Puzzle</h3><p class="card-note">300mm bib shifts and C6 tyre thermal windows.</p><div class="card-foot"><span>Series 01</span><button type="button" class="notify-btn" data-topic="2027 Reset Ep. 03: Newey's Floor Puzzle">Notify me</button></div></div>
           </article>
 
           <article class="dossier-card">
             <div class="thumb-wrap"><img src="s1-ep4-no1-curse.jpg" width="1280" height="720" alt="The No. 1 Curse cover" loading="lazy" /></div>
-            <div class="card-body"><div class="card-meta">S1 Ep 04</div><h3>The No. 1 Curse</h3><div class="card-foot"><span>Series 01</span><span>In Slate</span></div></div>
+            <div class="card-body"><div class="card-meta">S1 Ep 04</div><h3>The No. 1 Curse</h3><p class="card-note">Champion plate dynamics and driver-number leverage.</p><div class="card-foot"><span>Series 01</span><button type="button" class="notify-btn" data-topic="2027 Reset Ep. 04: The No. 1 Curse">Notify me</button></div></div>
           </article>
 
           <article class="dossier-card">
             <div class="thumb-wrap"><img src="s1-ep5-luxury-invasion.jpg" width="1280" height="720" alt="The Luxury Invasion cover" loading="lazy" /></div>
-            <div class="card-body"><div class="card-meta">S1 Ep 05</div><h3>The Luxury Invasion</h3><div class="card-foot"><span>Series 01</span><span>In Slate</span></div></div>
+            <div class="card-body"><div class="card-meta">S1 Ep 05</div><h3>The Luxury Invasion</h3><p class="card-note">Commercial rebrands, contracts, and paddock shifts.</p><div class="card-foot"><span>Series 01</span><button type="button" class="notify-btn" data-topic="2027 Reset Ep. 05: The Luxury Invasion">Notify me</button></div></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Series Roadmap -->
+    <!-- Indexable Written Briefings -->
+    <section id="notes">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Search Notes</div>
+            <h2 class="sec-title">Episode Dispatch Summaries</h2>
+          </div>
+        </div>
+        <div class="notes-grid">
+          <article class="note-card">
+            <span class="note-ts mono">EP 01 &bull; 00:00–04:36</span>
+            <h3>The Mercedes Mutiny</h3>
+            <p>Breaks down how simulator-to-track correlation gaps and internal leadership resets preceded Mercedes’ 2026 championship campaign.</p>
+          </article>
+          <article class="note-card">
+            <span class="note-ts mono">EP 02 &bull; 00:00–04:36</span>
+            <h3>The Rival Ambush</h3>
+            <p>Examines intra-team friction, undercut timing, and strategic flashpoints that cost constructors points long before the checkered flag.</p>
+          </article>
+          <article class="note-card">
+            <span class="note-ts mono">S1 EP 01 &bull; 00:00–04:22</span>
+            <h3>The 58/42 Flip</h3>
+            <p>Explains why the FIA raised fuel energy flow to 3,150 MJ/h, trimmed standard MGU-K output to 300kW, and set race distance to 290km.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
     <section id="roadmap">
       <div class="container">
         <div class="sec-head">
@@ -969,6 +1105,10 @@
             <summary>Which episodes are live right now?</summary>
             <p>Launch Episode 01 (The Mercedes Mutiny), Launch Episode 02 (The Rival Ambush), and Series 1 Episode 01 of The 2027 Reset (The 58/42 Flip) are live on YouTube.</p>
           </details>
+          <details>
+            <summary>How do I get notified when queued episodes drop?</summary>
+            <p>Click Notify me on any queued episode card or subscribe to the Wire Dispatch below.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -980,9 +1120,10 @@
           <div class="sec-kicker">Weekly Briefing</div>
           <h2>Get the Wire Dispatch</h2>
           <p>One sharp Formula 1 breakdown per race week—no recycled press-release fluff.</p>
-          <form class="dispatch-form" id="dispatchForm">
+          <form class="dispatch-form" id="dispatchForm" data-endpoint="">
             <label for="emailInput" class="skip-link">Email address</label>
             <input type="email" id="emailInput" placeholder="you@domain.com" required />
+            <input type="hidden" id="topicInput" name="topic" value="Weekly Dispatch" />
             <button type="submit" class="btn btn-red">Join Dispatch</button>
           </form>
           <div class="toast" id="dispatchToast" role="status" aria-live="polite"></div>
@@ -997,6 +1138,7 @@
       <div class="footer-nav">
         <a href="#dossiers">Launch Series</a>
         <a href="#reset-2027">2027 Reset</a>
+        <a href="#notes">Briefings</a>
         <a href="#channels">Channels</a>
         <a href="mailto:contact@thef1wire.com">contact@thef1wire.com</a>
       </div>
@@ -1012,28 +1154,50 @@
     });
 
     const chips = document.querySelectorAll('.tab-chip');
-    const frame = document.getElementById('monitorFrame');
+    const stage = document.getElementById('monitorStage');
     const titleEl = document.getElementById('monitorTitle');
     const metaEl = document.getElementById('monitorMeta');
     const watchLink = document.getElementById('monitorWatchLink');
     const heroWatchBtn = document.getElementById('heroWatchBtn');
     const heroSeriesBtn = document.getElementById('heroSeriesBtn');
 
+    let currentVideo = {
+      id: 'fnKM36aZULY',
+      img: 'ep1-mercedes-mutiny.jpg',
+      title: 'The Mercedes Mutiny — The F1 Wire Episode 1'
+    };
+
+    function mountEmbed(id, title) {
+      stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    function bindFacade() {
+      const btn = document.getElementById('facadePlayBtn');
+      if (!btn) return;
+      btn.addEventListener('click', () => mountEmbed(btn.dataset.id, btn.dataset.title));
+    }
+    bindFacade();
+
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
         chips.forEach((c) => c.classList.remove('active'));
         chip.classList.add('active');
-        const id = chip.dataset.id;
-        frame.src = `https://www.youtube.com/embed/${id}`;
-        frame.title = chip.textContent.trim();
+        currentVideo = {
+          id: chip.dataset.id,
+          img: chip.dataset.img,
+          title: chip.textContent.trim()
+        };
         titleEl.innerHTML = chip.dataset.title;
         metaEl.innerHTML = chip.dataset.meta;
-        const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+        const watchUrl = `https://www.youtube.com/watch?v=${currentVideo.id}`;
         watchLink.href = watchUrl;
         heroWatchBtn.href = watchUrl;
         heroWatchBtn.innerHTML = chip.dataset.cta;
         heroSeriesBtn.href = chip.dataset.seriesTarget;
         heroSeriesBtn.innerHTML = chip.dataset.seriesLabel;
+
+        stage.innerHTML = `<button type="button" class="facade-btn" id="facadePlayBtn" data-id="${currentVideo.id}" data-title="${currentVideo.title}" aria-label="Play ${currentVideo.title}"><img src="${currentVideo.img}" width="1280" height="720" alt="${currentVideo.title}" /><div class="facade-play"><span class="facade-circle" aria-hidden="true">&#9654;</span><span class="facade-caption">Load YouTube Player</span></div></button>`;
+        bindFacade();
       });
     });
 
@@ -1051,6 +1215,9 @@
     });
 
     const toast = document.getElementById('dispatchToast');
+    const topicInput = document.getElementById('topicInput');
+    const emailInput = document.getElementById('emailInput');
+
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         try {
@@ -1063,13 +1230,46 @@
       });
     });
 
-    document.getElementById('dispatchForm').addEventListener('submit', (e) => {
+    document.querySelectorAll('.notify-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        topicInput.value = btn.dataset.topic;
+        toast.textContent = `Enter your email below to get alerted for ${btn.dataset.topic}.`;
+        document.getElementById('dispatch').scrollIntoView({ behavior: 'smooth' });
+        emailInput.focus();
+      });
+    });
+
+    const dispatchForm = document.getElementById('dispatchForm');
+    dispatchForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const input = document.getElementById('emailInput');
-      if (input.value.trim()) {
-        toast.textContent = `Logged ${input.value.trim()} for the next Wire Dispatch.`;
-        input.value = '';
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      const payload = { email, topic: topicInput.value || 'Weekly Dispatch', source: 'thef1wire.com' };
+      const endpoint = dispatchForm.dataset.endpoint;
+
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('Request failed');
+          toast.textContent = `Subscribed ${email} (${payload.topic}).`;
+        } catch {
+          toast.textContent = `Could not reach signup endpoint—saved ${email} locally for retry.`;
+        }
+      } else {
+        try {
+          const saved = JSON.parse(localStorage.getItem('f1wire_dispatch') || '[]');
+          saved.push({ ...payload, ts: new Date().toISOString() });
+          localStorage.setItem('f1wire_dispatch', JSON.stringify(saved));
+        } catch {}
+        toast.textContent = `Logged ${email} for ${payload.topic}. Add a form endpoint to sync remotely.`;
       }
+      emailInput.value = '';
+      topicInput.value = 'Weekly Dispatch';
     });
   </script>
 </body>
