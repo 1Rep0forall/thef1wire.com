@@ -4,16 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Mercedes Mutiny — F1 Documentary Dossier | The F1 Wire</title>
-  <meta name="description" content="Inside The Mercedes Mutiny: how correlation gaps, leadership resets, and 2026 regulation prep reshaped Brackley." />
+  <meta name="description" content="Full investigative breakdown of The Mercedes Mutiny (Ep. 01): Brackley correlation gaps, upgrade politics, simulator-to-track divergence, and 2026 reset leverage." />
   <link rel="canonical" href="https://thef1wire.com/episodes/mercedes-mutiny.html" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta property="og:type" content="video.other" />
   <meta property="og:url" content="https://thef1wire.com/episodes/mercedes-mutiny.html" />
   <meta property="og:title" content="The Mercedes Mutiny — The F1 Wire (Ep. 01)" />
   <meta property="og:description" content="Technical fracture, power dynamics, and the Silver Arrows reset heading into 2026." />
-  <meta property="og:image" content="https://thef1wire.com/ep1-mercedes-mutiny.jpg" />
+  <meta property="og:image" content="https://thef1wire.com/images/ep1-mercedes-mutiny.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@TheF1WireCom" />
+  <meta name="twitter:image" content="https://thef1wire.com/images/ep1-mercedes-mutiny.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -22,7 +23,7 @@
     "description": "Empires rarely collapse mid-race—they crack in quiet rooms months before lights out.",
     "uploadDate": "2026-12-28",
     "duration": "PT4M36S",
-    "thumbnailUrl": ["https://thef1wire.com/ep1-mercedes-mutiny.jpg", "https://i.ytimg.com/vi/fnKM36aZULY/maxresdefault.jpg"],
+    "thumbnailUrl": ["https://thef1wire.com/images/ep1-mercedes-mutiny.jpg", "https://i.ytimg.com/vi/fnKM36aZULY/maxresdefault.jpg"],
     "contentUrl": "https://www.youtube.com/watch?v=fnKM36aZULY",
     "embedUrl": "https://www.youtube.com/embed/fnKM36aZULY"
   }
@@ -33,7 +34,7 @@
   <style>
     :root { --bg:#080a0f; --surface:#10141d; --border:rgba(255,255,255,.09); --text:#f5f7fa; --muted:#98a2b3; --red:#ff1e14; --merc:#00d2be; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.7; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.75; }
     h1,h2,.brand { font-family:'Space Grotesk',sans-serif; }
     .mono { font-family:'JetBrains Mono',monospace; }
     a { color:inherit; text-decoration:none; }
@@ -46,16 +47,21 @@
     header { padding:48px 0 24px; }
     .kicker { color:var(--merc); font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; }
     h1 { font-size:clamp(2rem,4.5vw,3.1rem); line-height:1.08; margin-bottom:14px; }
-    .player { aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--border); margin:24px 0 32px; background:#050609; }
+    .hero-cover { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:14px; border:1px solid var(--border); margin-bottom:20px; }
+    .player { aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--border); margin:16px 0 32px; background:#050609; }
     .player iframe { width:100%; height:100%; border:0; }
     article p { color:var(--muted); margin-bottom:18px; font-size:1.02rem; }
-    article h2 { font-size:1.35rem; margin:28px 0 10px; color:var(--text); }
+    article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--text); }
+    .transcript-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin:24px 0; }
+    .transcript-box p { font-size:.96rem; margin-bottom:14px; }
+    .transcript-box p:last-child { margin-bottom:0; }
     .timestamps { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 24px; margin:28px 0; }
-    .timestamps li { list-style:none; padding:6px 0; border-bottom:1px solid var(--border); font-size:.92rem; color:var(--muted); }
+    .timestamps li { list-style:none; padding:8px 0; border-bottom:1px solid var(--border); font-size:.92rem; color:var(--muted); }
     .timestamps li:last-child { border-bottom:0; }
     .timestamps span { color:var(--merc); margin-right:12px; font-weight:700; }
     .next-row { display:flex; gap:12px; flex-wrap:wrap; margin:36px 0 64px; }
     .btn-ghost { background:var(--surface); border:1px solid var(--border); }
+    footer { border-top:1px solid var(--border); padding:28px 0; color:var(--muted); font-size:.86rem; }
   </style>
 </head>
 <body>
@@ -66,18 +72,34 @@
       <h1>The Mercedes Mutiny: How an F1 Dynasty Cracked Behind Closed Doors</h1>
       <p style="color:var(--muted);">Published Dec 28, 2026 &bull; Coverage of Brackley’s technical reset and 2026 regulation transition.</p>
     </header>
+    <img src="https://thef1wire.com/images/ep1-mercedes-mutiny.jpg" width="1280" height="720" alt="The Mercedes Mutiny documentary cover art" class="hero-cover" />
     <div class="player"><iframe src="https://www.youtube.com/embed/fnKM36aZULY" title="The Mercedes Mutiny" allowfullscreen></iframe></div>
     <article>
-      <p>Formula 1 dynasties rarely unravel on Sunday afternoon; they fracture months earlier in debrief rooms, wind-tunnel queues, and simulation sign-offs. Episode 01 of The F1 Wire examines how Mercedes navigated internal friction and design pressure heading into the 2026 reset.</p>
+      <p>Formula 1 dynasties rarely unravel in front of television cameras on Sunday afternoon. By the time a championship lead evaporates or a technical director steps aside, the structural fracture has usually been compounding for months inside engineering debriefs, CFD sign-offs, and budget-cap trade-offs. Episode 01 of The F1 Wire examines how internal friction and simulation drift reshaped Mercedes heading into the 2026 cycle.</p>
+
       <h2>Correlation vs. Track Reality</h2>
-      <p>When simulator forecasts diverge from real-world lap times, trust inside an engineering department erodes fast. Upgrade priorities become political signals—who gets the new floor first, which driver’s feedback anchors setup direction, and how quickly leadership can commit to a unified direction.</p>
+      <p>During the ground-effect era, no single metric punished teams harder than correlation error. When wind-tunnel loads and driver-in-the-loop simulators promise rear stability at high speed—only for the car to porpoise, bottom out, or lose balance on entry—every subsequent package carries a credibility tax. Engineers stop debating minor wing angles and start questioning the foundational assumptions of the entire program.</p>
+      <p>Inside a championship-winning organization, that uncertainty alters decision velocity. Conservatism creeps into floor updates, ride-height windows are compromised to protect plank wear, and rival constructors gain free lap time simply by trusting their tooling for one extra month.</p>
+
+      <h2>Upgrade Sequencing and Garage Leverage</h2>
+      <p>Under cost-cap constraints, parts allocation is never neutral. When only one specification of a floor, diffuser edge, or front-wing flap clears production in time for a flyaway weekend, the garage assigns leverage whether the team principal admits it or not. Even when both drivers receive identical hardware on paper, differing sensitivity to balance shifts can turn a shared development path into two competing test programs.</p>
+      <p>Over a 24-race calendar, splitting operational focus fragments feedback. Race engineers spend Friday practice chasing baseline correlation instead of refining tire degradation curves, leaving Sunday strategy reactive rather than dictating track position.</p>
+
       <h2>Why the 2026 Reset Raised the Stakes</h2>
-      <p>Entering a sweeping power-unit and chassis cycle leaves zero margin for split mandates. Clearing internal bottlenecks early is often the difference between chasing telemetry all year and controlling the championship narrative.</p>
+      <p>Entering a sweeping power-unit and active-aerodynamics reset removes the safety net of incremental carryover. Teams that enter the new cycle with unresolved governance friction pay twice: first in lost winter integration hours, and again during the mid-season development race when correlation mistakes are hardest to hide.</p>
+
+      <h2>Cleaned Dossier Breakdown &amp; Key Beats</h2>
+      <div class="transcript-box">
+        <p><strong>Opening Thesis:</strong> Every dominant run in Formula 1 leaves behind institutional habits. When those habits stop matching the stopwatch, leadership has to choose between defending legacy concepts or forcing a painful reset.</p>
+        <p><strong>Tooling &amp; Trust:</strong> A single correlation gap creates downstream hesitation. Once senior leads lose confidence in an aero map, turnaround times stretch across multiple triple-headers.</p>
+        <p><strong>Closing Takeaway:</strong> Recovering dynasty speed requires more than a bolt-on upgrade—it demands alignment between trackside operations, factory simulation, and long-term 2026–2027 resource allocation.</p>
+      </div>
+
       <ul class="timestamps">
-        <li><span class="mono">00:00</span>Cold open: quiet rooms before lights out</li>
-        <li><span class="mono">00:44</span>Ground-effect blueprints &amp; correlation gaps</li>
-        <li><span class="mono">01:49</span>Garage leverage and upgrade sequencing</li>
-        <li><span class="mono">02:59</span>2026 regulation ultimatum &amp; reset fallout</li>
+        <li><span class="mono">00:00</span>Cold open: quiet rooms before lights out and early warning signs</li>
+        <li><span class="mono">00:44</span>Ground-effect blueprints, plank wear, and correlation gaps</li>
+        <li><span class="mono">01:49</span>Garage leverage, upgrade sequencing, and debrief pressure</li>
+        <li><span class="mono">02:59</span>2026 regulation ultimatum, governance shifts, and reset fallout</li>
       </ul>
     </article>
     <div class="next-row">
@@ -86,5 +108,6 @@
       <a href="/" class="btn btn-ghost">Back to Hub</a>
     </div>
   </main>
+  <footer><div class="wrap">Contact: <a href="mailto:Contact@TheF1Wire.com">Contact@TheF1Wire.com</a> &bull; <a href="/sitemap.xml">Sitemap</a></div></footer>
 </body>
 </html>
