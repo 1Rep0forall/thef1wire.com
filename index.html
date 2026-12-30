@@ -187,13 +187,14 @@
     .dossier-card:hover { transform:translateY(-4px); border-color:var(--merc); }
     .dossier-card.is-live { border-color:rgba(255,30,20,.45); }
     .dossier-card.hidden-card { display:none; }
-    .thumb-wrap { aspect-ratio:16/9; background:#07090e; overflow:hidden; }
+    .thumb-wrap { aspect-ratio:16/9; background:#07090e; overflow:hidden; display:block; }
     .thumb-wrap img { width:100%; height:100%; object-fit:cover; }
     .card-body { padding:14px; display:flex; flex-direction:column; gap:6px; flex:1; }
     .card-meta { font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; color:var(--merc); font-weight:700; }
     .card-body h3 { font-size:.98rem; line-height:1.28; }
     .card-note { font-size:.78rem; color:var(--muted); }
-    .card-foot { margin-top:auto; padding-top:10px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; font-size:.76rem; color:var(--muted); }
+    .card-foot { margin-top:auto; padding-top:10px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; font-size:.74rem; color:var(--muted); gap:6px; }
+    .card-actions { display:flex; align-items:center; gap:10px; }
     .copy-btn,.notify-btn,.dossier-link { background:none; border:0; color:var(--merc); font-size:.74rem; font-weight:600; cursor:pointer; }
     .shorts-card { background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius); padding:24px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
     .shorts-card p { color:var(--muted); max-width:640px; }
@@ -214,35 +215,18 @@
 </head>
 <body id="top">
   <a href="#main" class="skip-link">Skip to main content</a>
-  <div class="ticker"><div class="ticker-track">
-    <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 01:</strong> The Mercedes Mutiny (4:36)</div>
-    <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 02:</strong> The Rival Ambush (4:36)</div>
-    <div class="ticker-item"><span class="tag-merc">SERIES 01</span> <strong>2027 Reset Ep. 1:</strong> The 58/42 Flip (4:22)</div>
-    <div class="ticker-item"><span class="tag-merc">SHORT</span> <strong>Season 2026 Teaser:</strong> Watch on YouTube Shorts</div>
-    <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 01:</strong> The Mercedes Mutiny (4:36)</div>
-    <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 02:</strong> The Rival Ambush (4:36)</div>
-    <div class="ticker-item"><span class="tag-merc">SERIES 01</span> <strong>2027 Reset Ep. 1:</strong> The 58/42 Flip (4:22)</div>
-    <div class="ticker-item"><span class="tag-merc">SHORT</span> <strong>Season 2026 Teaser:</strong> Watch on YouTube Shorts</div>
-  </div></div>
+  <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
 
   <nav><div class="container nav-inner">
     <a href="#top" class="brand"><span class="brand-mark"></span><img src="images/channels4_profile.jpg" width="28" height="28" alt="" class="brand-avatar" onerror="this.style.display='none'" /><span>The F1 Wire</span></a>
-    <div class="nav-links">
-      <a href="#dossiers">Launch Series</a>
-      <a href="#reset-2027">2027 Reset</a>
-      <a href="#shorts">Shorts</a>
-      <a href="#channels">Channels</a>
-    </div>
+    <div class="nav-links" id="navLinks"></div>
     <div class="nav-actions">
       <a href="#dispatch" class="btn btn-ghost">Dispatch</a>
       <a href="https://www.youtube.com/@TheF1Wire" target="_blank" rel="noopener noreferrer" class="btn btn-red">Watch @TheF1Wire</a>
       <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false">Menu</button>
     </div>
   </div>
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#dossiers">Launch Series</a><a href="#reset-2027">2027 Reset</a><a href="#shorts">Shorts</a><a href="#channels">Channels</a>
-    <a href="#dispatch" class="btn btn-merc">Join Wire Dispatch</a>
-  </div></nav>
+  <div class="mobile-drawer" id="mobileDrawer"></div></nav>
 
   <main id="main">
     <header class="hero"><div class="container hero-grid">
@@ -254,76 +238,24 @@
           <a id="heroWatchBtn" href="/episodes/mercedes-mutiny.html" class="btn btn-red">Read &amp; Watch Ep. 1 &rarr;</a>
           <a id="heroSeriesBtn" href="#dossiers" class="btn btn-ghost">Launch Series &darr;</a>
         </div>
-        <div class="hero-metrics">
-          <div class="metric"><strong class="mono">3 LIVE</strong><span>Episodes Published</span></div>
-          <div class="metric"><strong class="mono">3 PAGES</strong><span>Indexed Dossiers</span></div>
-          <div class="metric"><strong class="mono">6 FEEDS</strong><span>Cross-Platform Wire</span></div>
-        </div>
+        <div class="hero-metrics" id="heroMetrics"></div>
       </div>
 
       <div class="monitor">
         <div class="monitor-bar">
-          <span class="monitor-live"><span class="pulse"></span> <span id="monitorTitle">EP 01 &mdash; The Mercedes Mutiny</span></span>
-          <span class="mono" id="monitorMeta">4:36 &bull; DEC 28</span>
+          <span class="monitor-live"><span class="pulse"></span> <span id="monitorTitle"></span></span>
+          <span class="mono" id="monitorMeta"></span>
         </div>
-        <div class="monitor-stage" id="monitorStage">
-          <button type="button" class="facade-btn" id="facadePlayBtn" data-id="fnKM36aZULY" data-title="The Mercedes Mutiny" aria-label="Play The Mercedes Mutiny">
-            <img src="images/ep1-mercedes-mutiny.jpg" width="1280" height="720" alt="The Mercedes Mutiny cover" />
-            <div class="facade-play"><span class="facade-circle">&#9654;</span></div>
-          </button>
-        </div>
+        <div class="monitor-stage" id="monitorStage"></div>
         <div class="monitor-footer">
-          <div class="monitor-tabs">
-            <button type="button" class="tab-chip active" data-id="fnKM36aZULY" data-img="images/ep1-mercedes-mutiny.jpg" data-title="EP 01 &mdash; The Mercedes Mutiny" data-meta="4:36 &bull; DEC 28" data-page="/episodes/mercedes-mutiny.html" data-cta="Read &amp; Watch Ep. 1 &rarr;" data-series-target="#dossiers" data-series-label="Launch Series &darr;">Ep. 01 Mutiny</button>
-            <button type="button" class="tab-chip" data-id="qG2eixX14Kw" data-img="images/ep2-rival-ambush.jpg" data-title="EP 02 &mdash; The Rival Ambush" data-meta="4:36 &bull; DEC 29" data-page="/episodes/rival-ambush.html" data-cta="Read &amp; Watch Ep. 2 &rarr;" data-series-target="#dossiers" data-series-label="Launch Series &darr;">Ep. 02 Ambush</button>
-            <button type="button" class="tab-chip" data-id="5-VnDJxDhv8" data-img="images/s1-ep1-58-42-flip.jpg" data-title="2027 RESET EP 01 &mdash; The 58/42 Flip" data-meta="4:22 &bull; SERIES 1" data-page="/episodes/58-42-flip.html" data-cta="Read &amp; Watch 58/42 &rarr;" data-series-target="#reset-2027" data-series-label="2027 Reset Series &darr;">58/42 Flip</button>
-          </div>
-          <a id="monitorWatchLink" href="https://www.youtube.com/watch?v=fnKM36aZULY" target="_blank" rel="noopener noreferrer" class="btn btn-merc">Open on YouTube &nearr;</a>
+          <div class="monitor-tabs" id="monitorTabs"></div>
+          <a id="monitorWatchLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-merc">Open on YouTube &nearr;</a>
         </div>
       </div>
     </div></header>
 
-    <section id="dossiers"><div class="container">
-      <div class="sec-head">
-        <div><div class="sec-kicker">Launch Rollout</div><h2 class="sec-title">5-Part Launch Series</h2></div>
-        <div class="filter-row">
-          <button type="button" class="filter-btn active" data-filter="all">All (5)</button>
-          <button type="button" class="filter-btn" data-filter="live">Live Now (2)</button>
-          <button type="button" class="filter-btn" data-filter="queued">Queued (3)</button>
-          <a href="https://www.youtube.com/playlist?list=PLf8tGK42ZGVg" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Playlist &nearr;</a>
-        </div>
-      </div>
-      <div class="cards-5">
-        <article class="dossier-card is-live" data-status="live">
-          <a href="/episodes/mercedes-mutiny.html" class="thumb-wrap"><img src="images/ep1-mercedes-mutiny.jpg" width="1280" height="720" alt="The Mercedes Mutiny cover" /></a>
-          <div class="card-body"><div class="card-meta">Ep 01 &bull; Live</div><h3><a href="/episodes/mercedes-mutiny.html">The Mercedes Mutiny</a></h3><p class="card-note">Correlation gaps and Brackley’s 2026 reset.</p><div class="card-foot"><a href="/episodes/mercedes-mutiny.html" class="dossier-link">Dossier &rarr;</a><button type="button" class="copy-btn" data-url="https://thef1wire.com/episodes/mercedes-mutiny.html">Copy URL</button></div></div>
-        </article>
-        <article class="dossier-card is-live" data-status="live">
-          <a href="/episodes/rival-ambush.html" class="thumb-wrap"><img src="images/ep2-rival-ambush.jpg" width="1280" height="720" alt="The Rival Ambush cover" loading="lazy" /></a>
-          <div class="card-body"><div class="card-meta">Ep 02 &bull; Live</div><h3><a href="/episodes/rival-ambush.html">The Rival Ambush</a></h3><p class="card-note">Strategy-room timing and teammate friction.</p><div class="card-foot"><a href="/episodes/rival-ambush.html" class="dossier-link">Dossier &rarr;</a><button type="button" class="copy-btn" data-url="https://thef1wire.com/episodes/rival-ambush.html">Copy URL</button></div></div>
-        </article>
-        <article class="dossier-card" data-status="queued"><div class="thumb-wrap"><img src="images/ep3-wind-tunnel-gamble.jpg" width="1280" height="720" alt="The Wind Tunnel Gamble cover" loading="lazy" /></div><div class="card-body"><div class="card-meta">Ep 03 &bull; Queued</div><h3>The Wind Tunnel Gamble</h3><p class="card-note">CFD allocation and aero traps.</p><div class="card-foot"><span>Dec 30</span><button type="button" class="notify-btn" data-topic="Launch Ep. 03">Notify me</button></div></div></article>
-        <article class="dossier-card" data-status="queued"><div class="thumb-wrap"><img src="images/ep4-power-unit-wars.jpg" width="1280" height="720" alt="2026 Power Unit Wars cover" loading="lazy" /></div><div class="card-body"><div class="card-meta">Ep 04 &bull; Queued</div><h3>2026 Power Unit Wars</h3><p class="card-note">Energy deployment and PU parity.</p><div class="card-foot"><span>Dec 31</span><button type="button" class="notify-btn" data-topic="Launch Ep. 04">Notify me</button></div></div></article>
-        <article class="dossier-card" data-status="queued"><div class="thumb-wrap"><img src="images/ep5-grid-reset.jpg" width="1280" height="720" alt="The Grid Reset cover" loading="lazy" /></div><div class="card-body"><div class="card-meta">Ep 05 &bull; Queued</div><h3>The Grid Reset</h3><p class="card-note">Seats and budgets for 2027.</p><div class="card-foot"><span>Jan 1</span><button type="button" class="notify-btn" data-topic="Launch Ep. 05">Notify me</button></div></div></article>
-      </div>
-    </div></section>
-
-    <section id="reset-2027"><div class="container">
-      <div class="sec-head">
-        <div><div class="sec-kicker">Series 01</div><h2 class="sec-title">The 2027 Reset</h2></div>
-        <a href="https://www.youtube.com/playlist?list=PLJoX6RLd7zHc" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">2027 Reset Playlist &nearr;</a>
-      </div>
-      <div class="cards-5">
-        <article class="dossier-card is-live">
-          <a href="/episodes/58-42-flip.html" class="thumb-wrap"><img src="images/s1-ep1-58-42-flip.jpg" width="1280" height="720" alt="The 58/42 Flip cover" loading="lazy" /></a>
-          <div class="card-body"><div class="card-meta">S1 Ep 01 &bull; Live</div><h3><a href="/episodes/58-42-flip.html">The 58/42 Flip</a></h3><p class="card-note">3,150 MJ/h ICE flow &amp; 290km races.</p><div class="card-foot"><a href="/episodes/58-42-flip.html" class="dossier-link">Dossier &rarr;</a><button type="button" class="copy-btn" data-url="https://thef1wire.com/episodes/58-42-flip.html">Copy URL</button></div></div>
-        </article>
-        <article class="dossier-card"><div class="thumb-wrap"><img src="images/s1-ep2-macarena-wing.jpg" width="1280" height="720" alt="The Macarena Wing cover" loading="lazy" /></div><div class="card-body"><div class="card-meta">S1 Ep 02</div><h3>The Macarena Wing</h3><p class="card-note">Rotating rear-flap mechanics.</p><div class="card-foot"><span>Series 01</span><button type="button" class="notify-btn" data-topic="2027 Reset Ep. 02">Notify me</button></div></div></article>
-        <article class="dossier-card"><div class="thumb-wrap"><img src="images/s1-ep3-newey-floor.jpg" width="1280" height="720" alt="Newey's Floor Puzzle cover" loading="lazy" /></div><div class="card-body"><div class="card-meta">S1 Ep 03</div><h3>Newey’s Floor Puzzle</h3><p class="card-note">Bib shifts &amp; C6 tyre windows.</p><div class="card-foot"><span>Series 01</span><button type="button" class="notify-btn" data-topic="2027 Reset Ep. 03">Notify me</button></div></div></article>
-        <article class="dossier-card"><div class="thumb-wrap"><img src="images/s1-ep4-no1-curse.jpg" width="1280" height="720" alt="The No. 1 Curse cover" loading="lazy" /></div><div class="card-body"><div class="card-meta">S1 Ep 04</div><h3>The No. 1 Curse</h3><p class="card-note">Champion plate dynamics.</p><div class="card-foot"><span>Series 01</span><button type="button" class="notify-btn" data-topic="2027 Reset Ep. 04">Notify me</button></div></div></article>
-        <article class="dossier-card"><div class="thumb-wrap"><img src="images/s1-ep5-luxury-invasion.jpg" width="1280" height="720" alt="The Luxury Invasion cover" loading="lazy" /></div><div class="card-body"><div class="card-meta">S1 Ep 05</div><h3>The Luxury Invasion</h3><p class="card-note">Rebrands &amp; paddock contracts.</p><div class="card-foot"><span>Series 01</span><button type="button" class="notify-btn" data-topic="2027 Reset Ep. 05">Notify me</button></div></div></article>
-      </div>
-    </div></section>
+    <!-- All series sections render dynamically from VIDEO_CATALOG below -->
+    <div id="seriesRoot"></div>
 
     <section id="shorts"><div class="container"><div class="shorts-card">
       <div><div class="sec-kicker">9:16 Vertical Feed</div><h3>Season 2026 Official Teaser &amp; Daily Shorts</h3><p>Vertical hooks routed straight into full 16:9 dossiers and standalone briefings.</p></div>
@@ -367,6 +299,266 @@
 
   <script>
     const DISPATCH_ENDPOINT = ''; // Paste Formspree, Buttondown, or Beehiiv endpoint URL
+
+    /* =========================================================================
+       UNIVERSAL VIDEO CATALOG
+       To add a future episode or series:
+       1. Add/update an object in VIDEO_CATALOG (keep date, status, img, note).
+       2. Flip status from 'queued' -> 'live' and add youtubeId + duration + page.
+       Everything else (cards, dates, filters, hero tabs, ticker, metrics) updates automatically.
+       ========================================================================= */
+    const VIDEO_CATALOG = [
+      {
+        id: 'dossiers',
+        navLabel: 'Launch Series',
+        kicker: 'Launch Rollout',
+        title: '5-Part Launch Series',
+        seriesJumpLabel: 'Launch Series ↓',
+        playlistUrl: 'https://www.youtube.com/playlist?list=PLf8tGK42ZGVg',
+        playlistLabel: 'Playlist ↗',
+        episodes: [
+          {
+            code: 'Ep 01',
+            shortTab: 'Ep. 01 Mutiny',
+            title: 'The Mercedes Mutiny',
+            note: 'Correlation gaps and Brackley’s 2026 reset.',
+            img: 'images/ep1-mercedes-mutiny.jpg',
+            date: 'Dec 28',
+            duration: '4:36',
+            status: 'live',
+            featured: true,
+            youtubeId: 'fnKM36aZULY',
+            page: '/episodes/mercedes-mutiny.html'
+          },
+          {
+            code: 'Ep 02',
+            shortTab: 'Ep. 02 Ambush',
+            title: 'The Rival Ambush',
+            note: 'Strategy-room timing and teammate friction.',
+            img: 'images/ep2-rival-ambush.jpg',
+            date: 'Dec 29',
+            duration: '4:36',
+            status: 'live',
+            featured: true,
+            youtubeId: 'qG2eixX14Kw',
+            page: '/episodes/rival-ambush.html'
+          },
+          {
+            code: 'Ep 03',
+            title: 'The Wind Tunnel Gamble',
+            note: 'CFD allocation and aero traps.',
+            img: 'images/ep3-wind-tunnel-gamble.jpg',
+            date: 'Dec 30',
+            status: 'queued'
+          },
+          {
+            code: 'Ep 04',
+            title: '2026 Power Unit Wars',
+            note: 'Energy deployment and PU parity.',
+            img: 'images/ep4-power-unit-wars.jpg',
+            date: 'Dec 31',
+            status: 'queued'
+          },
+          {
+            code: 'Ep 05',
+            title: 'The Grid Reset',
+            note: 'Seats and budgets for 2027.',
+            img: 'images/ep5-grid-reset.jpg',
+            date: 'Jan 1',
+            status: 'queued'
+          }
+        ]
+      },
+      {
+        id: 'reset-2027',
+        navLabel: '2027 Reset',
+        kicker: 'Series 01',
+        title: 'The 2027 Reset',
+        seriesJumpLabel: '2027 Reset Series ↓',
+        playlistUrl: 'https://www.youtube.com/playlist?list=PLJoX6RLd7zHc',
+        playlistLabel: '2027 Reset Playlist ↗',
+        episodes: [
+          {
+            code: 'S1 Ep 01',
+            shortTab: '58/42 Flip',
+            title: 'The 58/42 Flip',
+            note: '3,150 MJ/h ICE flow & 290km races.',
+            img: 'images/s1-ep1-58-42-flip.jpg',
+            date: 'Dec 29',
+            duration: '4:22',
+            status: 'live',
+            featured: true,
+            youtubeId: '5-VnDJxDhv8',
+            page: '/episodes/58-42-flip.html'
+          },
+          {
+            code: 'S1 Ep 02',
+            title: 'The Macarena Wing',
+            note: 'Rotating rear-flap mechanics.',
+            img: 'images/s1-ep2-macarena-wing.jpg',
+            date: 'Jan 2',
+            status: 'queued'
+          },
+          {
+            code: 'S1 Ep 03',
+            title: 'Newey’s Floor Puzzle',
+            note: 'Bib shifts & C6 tyre windows.',
+            img: 'images/s1-ep3-newey-floor.jpg',
+            date: 'Jan 3',
+            status: 'queued'
+          },
+          {
+            code: 'S1 Ep 04',
+            title: 'The No. 1 Curse',
+            note: 'Champion plate dynamics.',
+            img: 'images/s1-ep4-no1-curse.jpg',
+            date: 'Jan 4',
+            status: 'queued'
+          },
+          {
+            code: 'S1 Ep 05',
+            title: 'The Luxury Invasion',
+            note: 'Rebrands & paddock contracts.',
+            img: 'images/s1-ep5-luxury-invasion.jpg',
+            date: 'Jan 5',
+            status: 'queued'
+          }
+        ]
+      }
+    ];
+
+    /* --- Auto-render nav, metrics, ticker, series cards, and featured monitor --- */
+    const allEpisodes = VIDEO_CATALOG.flatMap((s) => s.episodes.map((ep) => ({ ...ep, series: s })));
+    const liveEpisodes = allEpisodes.filter((ep) => ep.status === 'live');
+    const featuredEpisodes = liveEpisodes.filter((ep) => ep.featured);
+
+    // Nav links
+    const navHtml = VIDEO_CATALOG.map((s) => `<a href="#${s.id}">${s.navLabel}</a>`).join('') +
+      `<a href="#shorts">Shorts</a><a href="#channels">Channels</a>`;
+    document.getElementById('navLinks').innerHTML = navHtml;
+    document.getElementById('mobileDrawer').innerHTML = navHtml + `<a href="#dispatch" class="btn btn-merc">Join Wire Dispatch</a>`;
+
+    // Hero metrics
+    const pageCount = liveEpisodes.filter((ep) => ep.page).length;
+    document.getElementById('heroMetrics').innerHTML = `
+      <div class="metric"><strong class="mono">${liveEpisodes.length} LIVE</strong><span>Episodes Published</span></div>
+      <div class="metric"><strong class="mono">${pageCount} PAGES</strong><span>Indexed Dossiers</span></div>
+      <div class="metric"><strong class="mono">6 FEEDS</strong><span>Cross-Platform Wire</span></div>
+    `;
+
+    // Ticker
+    const tickerItems = liveEpisodes.map((ep) =>
+      `<div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>${ep.code.toUpperCase()}:</strong> ${ep.title}${ep.duration ? ` (${ep.duration})` : ''}</div>`
+    ).join('') + `<div class="ticker-item"><span class="tag-merc">SHORT</span> <strong>Season 2026 Teaser:</strong> Watch on YouTube Shorts</div>`;
+    document.getElementById('tickerTrack').innerHTML = tickerItems + tickerItems;
+
+    // Universal episode card template
+    function renderCard(ep, series) {
+      const isLive = ep.status === 'live';
+      const metaLabel = `${ep.code} &bull; ${isLive ? 'Live' : 'Queued'}`;
+      const footLeft = isLive ? `${ep.date}${ep.duration ? ` &bull; ${ep.duration}` : ''}` : ep.date;
+      const targetHref = ep.page || (ep.youtubeId ? `https://www.youtube.com/watch?v=${ep.youtubeId}` : '');
+      const fullCopyUrl = ep.page ? `https://thef1wire.com${ep.page}` : (ep.youtubeId ? `https://www.youtube.com/watch?v=${ep.youtubeId}` : '');
+
+      const thumb = isLive && targetHref
+        ? `<a href="${targetHref}" ${ep.page ? '' : 'target="_blank" rel="noopener noreferrer"'} class="thumb-wrap"><img src="${ep.img}" width="1280" height="720" alt="${ep.title} cover" loading="lazy" /></a>`
+        : `<div class="thumb-wrap"><img src="${ep.img}" width="1280" height="720" alt="${ep.title} cover" loading="lazy" /></div>`;
+
+      const titleHtml = isLive && targetHref
+        ? `<a href="${targetHref}" ${ep.page ? '' : 'target="_blank" rel="noopener noreferrer"'}>${ep.title}</a>`
+        : ep.title;
+
+      const rightAction = isLive
+        ? `<div class="card-actions">${ep.page ? `<a href="${ep.page}" class="dossier-link">Dossier &rarr;</a>` : ''}<button type="button" class="copy-btn" data-url="${fullCopyUrl}">Copy URL</button></div>`
+        : `<button type="button" class="notify-btn" data-topic="${series.title} ${ep.code}: ${ep.title}">Notify me</button>`;
+
+      return `
+        <article class="dossier-card ${isLive ? 'is-live' : ''}" data-status="${ep.status}">
+          ${thumb}
+          <div class="card-body">
+            <div class="card-meta">${metaLabel}</div>
+            <h3>${titleHtml}</h3>
+            <p class="card-note">${ep.note}</p>
+            <div class="card-foot"><span>${footLeft}</span>${rightAction}</div>
+          </div>
+        </article>`;
+    }
+
+    // Render all series sections with identical filter + date format
+    document.getElementById('seriesRoot').innerHTML = VIDEO_CATALOG.map((series) => {
+      const total = series.episodes.length;
+      const liveCount = series.episodes.filter((e) => e.status === 'live').length;
+      const queuedCount = total - liveCount;
+      return `
+        <section id="${series.id}"><div class="container">
+          <div class="sec-head">
+            <div><div class="sec-kicker">${series.kicker}</div><h2 class="sec-title">${series.title}</h2></div>
+            <div class="filter-row" data-series-filter="${series.id}">
+              <button type="button" class="filter-btn active" data-filter="all">All (${total})</button>
+              <button type="button" class="filter-btn" data-filter="live">Live Now (${liveCount})</button>
+              <button type="button" class="filter-btn" data-filter="queued">Queued (${queuedCount})</button>
+              ${series.playlistUrl ? `<a href="${series.playlistUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">${series.playlistLabel}</a>` : ''}
+            </div>
+          </div>
+          <div class="cards-5">${series.episodes.map((ep) => renderCard(ep, series)).join('')}</div>
+        </div></section>`;
+    }).join('');
+
+    // Monitor facade & tabs (auto-populated from featured live episodes)
+    const stage = document.getElementById('monitorStage');
+    const titleEl = document.getElementById('monitorTitle');
+    const metaEl = document.getElementById('monitorMeta');
+    const watchLink = document.getElementById('monitorWatchLink');
+    const heroWatchBtn = document.getElementById('heroWatchBtn');
+    const heroSeriesBtn = document.getElementById('heroSeriesBtn');
+    const tabsContainer = document.getElementById('monitorTabs');
+
+    function loadFacade(ep) {
+      titleEl.innerHTML = `${ep.code.toUpperCase()} &mdash; ${ep.title}`;
+      metaEl.innerHTML = `${ep.duration ? `${ep.duration} &bull; ` : ''}${ep.date.toUpperCase()}`;
+      watchLink.href = `https://www.youtube.com/watch?v=${ep.youtubeId}`;
+      heroWatchBtn.href = ep.page || `https://www.youtube.com/watch?v=${ep.youtubeId}`;
+      heroWatchBtn.innerHTML = `Read &amp; Watch ${ep.code} &rarr;`;
+      heroSeriesBtn.href = `#${ep.series.id}`;
+      heroSeriesBtn.textContent = ep.series.seriesJumpLabel;
+
+      stage.innerHTML = `<button type="button" class="facade-btn" id="facadePlayBtn" data-id="${ep.youtubeId}" data-title="${ep.title}" aria-label="Play ${ep.title}"><img src="${ep.img}" width="1280" height="720" alt="${ep.title} cover" /><div class="facade-play"><span class="facade-circle">&#9654;</span></div></button>`;
+      document.getElementById('facadePlayBtn').addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${b.dataset.id}?autoplay=1" title="${b.dataset.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      });
+    }
+
+    tabsContainer.innerHTML = featuredEpisodes.map((ep, idx) =>
+      `<button type="button" class="tab-chip ${idx === 0 ? 'active' : ''}" data-idx="${idx}">${ep.shortTab || ep.code}</button>`
+    ).join('');
+
+    if (featuredEpisodes.length) loadFacade(featuredEpisodes[0]);
+
+    tabsContainer.querySelectorAll('.tab-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        tabsContainer.querySelectorAll('.tab-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        loadFacade(featuredEpisodes[Number(chip.dataset.idx)]);
+      });
+    });
+
+    // Per-series filters
+    document.querySelectorAll('[data-series-filter]').forEach((group) => {
+      const sectionEl = document.getElementById(group.dataset.seriesFilter);
+      group.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          sectionEl.querySelectorAll('.dossier-card').forEach((c) => {
+            c.classList.toggle('hidden-card', f !== 'all' && c.dataset.status !== f);
+          });
+        });
+      });
+    });
+
+    // Mobile nav
     const menuToggle = document.getElementById('menuToggle');
     const mobileDrawer = document.getElementById('mobileDrawer');
     menuToggle.addEventListener('click', () => {
@@ -374,50 +566,11 @@
       menuToggle.setAttribute('aria-expanded', String(open));
     });
 
-    const stage = document.getElementById('monitorStage');
-    function bindFacade() {
-      const btn = document.getElementById('facadePlayBtn');
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${btn.dataset.id}?autoplay=1" title="${btn.dataset.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      });
-    }
-    bindFacade();
-
-    const titleEl = document.getElementById('monitorTitle');
-    const metaEl = document.getElementById('monitorMeta');
-    const watchLink = document.getElementById('monitorWatchLink');
-    const heroWatchBtn = document.getElementById('heroWatchBtn');
-    const heroSeriesBtn = document.getElementById('heroSeriesBtn');
-
-    document.querySelectorAll('.tab-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('.tab-chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        titleEl.innerHTML = chip.dataset.title;
-        metaEl.innerHTML = chip.dataset.meta;
-        watchLink.href = `https://www.youtube.com/watch?v=${chip.dataset.id}`;
-        heroWatchBtn.href = chip.dataset.page;
-        heroWatchBtn.innerHTML = chip.dataset.cta;
-        heroSeriesBtn.href = chip.dataset.seriesTarget;
-        heroSeriesBtn.innerHTML = chip.dataset.seriesLabel;
-        stage.innerHTML = `<button type="button" class="facade-btn" id="facadePlayBtn" data-id="${chip.dataset.id}" data-title="${chip.textContent.trim()}" aria-label="Play ${chip.textContent.trim()}"><img src="${chip.dataset.img}" width="1280" height="720" alt="${chip.textContent.trim()}" /><div class="facade-play"><span class="facade-circle">&#9654;</span></div></button>`;
-        bindFacade();
-      });
-    });
-
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('#dossiers .dossier-card').forEach((c) => c.classList.toggle('hidden-card', f !== 'all' && c.dataset.status !== f));
-      });
-    });
-
+    // Copy URL, Notify Me, Dispatch form
     const toast = document.getElementById('dispatchToast');
     const topicInput = document.getElementById('topicInput');
     const emailInput = document.getElementById('emailInput');
+
     document.querySelectorAll('.copy-btn').forEach((btn) => btn.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(btn.dataset.url); btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy URL', 1500); } catch {}
     }));
