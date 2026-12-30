@@ -8,7 +8,7 @@
   <meta name="keywords" content="Formula 1, F1 news, F1 documentaries, F1 Shorts, The F1 Wire, F1 2026, F1 2027 reset, Banned in F1, Mercedes F1, Ferrari F1" />
   <meta name="author" content="The F1 Wire" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#06070a" />
+  <meta name="theme-color" content="#07080c" />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://thef1wire.com/" />
@@ -20,11 +20,11 @@
   <meta property="og:description" content="F1 news, inside stories, daily Shorts, and investigative documentary dossiers—without the paddock noise." />
   <meta property="og:site_name" content="The F1 Wire" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:image" content="https://thef1wire.com/ep1-mercedes-mutiny.jpg" />
+  <meta property="og:image" content="https://thef1wire.com/channels4_profile.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1280" />
-  <meta property="og:image:height" content="720" />
-  <meta property="og:image:alt" content="The Mercedes Mutiny — The F1 Wire Episode 1 cover art" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1080" />
+  <meta property="og:image:alt" content="The F1 Wire — Carbon fiber helmet emblem" />
 
   <!-- X / Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -33,7 +33,7 @@
   <meta name="twitter:url" content="https://thef1wire.com/" />
   <meta name="twitter:title" content="The F1 Wire — Stories Behind the Pit Wall" />
   <meta name="twitter:description" content="F1 news, inside stories, daily Shorts, and investigative documentary dossiers—without the paddock noise." />
-  <meta name="twitter:image" content="https://thef1wire.com/ep1-mercedes-mutiny.jpg" />
+  <meta name="twitter:image" content="https://thef1wire.com/channels4_profile.jpg" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -55,7 +55,7 @@
         "name": "The F1 Wire",
         "url": "https://thef1wire.com/",
         "email": "contact@thef1wire.com",
-        "logo": "https://thef1wire.com/ep1-mercedes-mutiny.jpg",
+        "logo": "https://thef1wire.com/channels4_profile.jpg",
         "sameAs": [
           "https://www.youtube.com/@TheF1Wire",
           "https://www.instagram.com/thef1wire",
@@ -141,28 +141,29 @@
 
   <style>
     :root {
-      --bg: #06070a;
-      --surface: #0e1016;
-      --surface-2: #151822;
+      --bg: #07080c;
+      --surface: #0e1118;
+      --surface-2: #151923;
       --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      --border-strong: rgba(0, 210, 190, 0.28);
       --text: #f5f7fa;
-      --muted: #9aa2b2;
-      --crimson: #ff1e14;
-      --crimson-soft: rgba(255, 30, 20, 0.16);
-      --amber: #ffb800;
-      --amber-soft: rgba(255, 184, 0, 0.14);
-      --cyan: #00e5d4;
-      --cyan-soft: rgba(0, 229, 212, 0.14);
+      --muted: #9aa4b5;
+      --red: #ff1e14;
+      --red-soft: rgba(255, 30, 20, 0.18);
+      --merc: #00d2be;
+      --merc-soft: rgba(0, 210, 190, 0.16);
       --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-padding-top: 108px; }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(0, 210, 190, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 30, 20, 0.11), transparent 38%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.014) 0px, rgba(255, 255, 255, 0.014) 2px, var(--bg) 2px, var(--bg) 6px);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
@@ -183,8 +184,8 @@
       position: absolute;
       left: -9999px;
       top: 0;
-      background: var(--amber);
-      color: #06070a;
+      background: var(--merc);
+      color: #05070a;
       padding: 10px 16px;
       font-weight: 700;
       z-index: 200;
@@ -195,7 +196,7 @@
 
     /* Telemetry Ticker */
     .ticker {
-      background: #0b0d12;
+      background: rgba(7, 8, 12, 0.96);
       border-bottom: 1px solid var(--border);
       font-size: 0.74rem;
       overflow: hidden;
@@ -210,18 +211,10 @@
     }
 
     .ticker:hover .ticker-track { animation-play-state: paused; }
-
-    .ticker-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-    }
-
+    .ticker-item { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
     .ticker-item strong { color: var(--text); font-weight: 600; }
-    .tag-live { color: var(--crimson); font-weight: 700; }
-    .tag-amber { color: var(--amber); font-weight: 700; }
-    .tag-cyan { color: var(--cyan); font-weight: 700; }
+    .tag-live { color: var(--red); font-weight: 700; }
+    .tag-merc { color: var(--merc); font-weight: 700; }
 
     @keyframes marquee {
       0% { transform: translateX(0); }
@@ -233,7 +226,7 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(6, 7, 10, 0.84);
+      background: rgba(7, 8, 12, 0.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
@@ -253,15 +246,16 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
     }
 
-    .brand-mark {
-      width: 10px;
-      height: 22px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, var(--crimson) 0%, var(--amber) 100%);
-      box-shadow: 0 0 16px rgba(255, 30, 20, 0.45);
+    .brand-helmet {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(0, 210, 190, 0.45);
+      box-shadow: 0 0 14px rgba(0, 210, 190, 0.22);
     }
 
     .nav-links {
@@ -271,8 +265,7 @@
       font-size: 0.88rem;
       color: var(--muted);
     }
-
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--merc); }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; }
 
@@ -311,44 +304,38 @@
       transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
-    .btn-crimson {
-      background: linear-gradient(135deg, var(--crimson) 0%, #c80e06 100%);
+    .btn-red {
+      background: linear-gradient(135deg, var(--red) 0%, #b50d06 100%);
       color: #fff;
-      box-shadow: 0 8px 26px rgba(255, 30, 20, 0.3);
+      box-shadow: 0 8px 26px rgba(255, 30, 20, 0.32);
     }
-    .btn-crimson:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-red:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
-    .btn-amber {
-      background: var(--amber);
-      color: #06070a;
+    .btn-merc {
+      background: var(--merc);
+      color: #05070a;
       font-weight: 700;
     }
-    .btn-amber:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-merc:hover { transform: translateY(-1px); filter: brightness(1.05); }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(14, 17, 24, 0.85);
       border-color: var(--border-strong);
       color: var(--text);
     }
-    .btn-ghost:hover { background: var(--surface-2); border-color: rgba(255, 255, 255, 0.32); }
+    .btn-ghost:hover { background: var(--surface-2); border-color: var(--merc); }
 
     /* Hero Stage */
     .hero {
       position: relative;
-      padding: 64px 0 56px;
-      background:
-        radial-gradient(ellipse 65% 45% at 72% 18%, rgba(255, 184, 0, 0.12), transparent 70%),
-        radial-gradient(ellipse 55% 45% at 22% 10%, rgba(255, 30, 20, 0.18), transparent 70%),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+      padding: 58px 0 54px;
       border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: 40px;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 38px;
       align-items: center;
     }
 
@@ -358,9 +345,9 @@
       gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(255, 184, 0, 0.32);
-      color: var(--amber);
+      background: var(--merc-soft);
+      border: 1px solid rgba(0, 210, 190, 0.38);
+      color: var(--merc);
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -369,26 +356,26 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      font-size: clamp(2.35rem, 4.7vw, 3.9rem);
       line-height: 1.04;
       font-weight: 700;
       margin-bottom: 18px;
     }
 
     .hero h1 span {
-      background: linear-gradient(90deg, #ffffff 0%, #ffb800 58%, #ff463d 100%);
+      background: linear-gradient(90deg, #ffffff 0%, var(--merc) 55%, var(--red) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-copy {
       color: var(--muted);
-      font-size: 1.06rem;
-      max-width: 540px;
-      margin-bottom: 26px;
+      font-size: 1.04rem;
+      max-width: 520px;
+      margin-bottom: 24px;
     }
 
-    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
 
     .hero-metrics {
       display: grid;
@@ -398,21 +385,21 @@
     }
 
     .metric {
-      background: var(--surface);
+      background: rgba(14, 17, 24, 0.92);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
     }
-    .metric strong { display: block; font-size: 1.15rem; color: var(--text); }
+    .metric strong { display: block; font-size: 1.12rem; color: var(--text); }
     .metric span { font-size: 0.74rem; color: var(--muted); }
 
-    /* Broadcast Monitor */
+    /* Always-On Broadcast Monitor */
     .monitor {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
 
     .monitor-bar {
@@ -420,36 +407,36 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 16px;
-      background: var(--surface-2);
+      background: linear-gradient(90deg, rgba(255, 30, 20, 0.16), var(--surface-2) 48%, rgba(0, 210, 190, 0.14));
       border-bottom: 1px solid var(--border);
       font-size: 0.74rem;
       color: var(--muted);
     }
 
-    .monitor-live { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
-    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
+    .monitor-live { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-weight: 600; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
 
     .monitor-stage {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: #050608;
-      overflow: hidden;
+      background: #050609;
     }
 
-    .monitor-stage img, .monitor-stage iframe {
+    .monitor-stage iframe {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       border: 0;
+      display: block;
     }
 
     .monitor-footer {
-      padding: 16px 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      background: var(--surface);
     }
 
     .monitor-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -464,9 +451,9 @@
       cursor: pointer;
     }
     .tab-chip.active, .tab-chip:hover {
-      border-color: var(--amber);
+      border-color: var(--merc);
       color: var(--text);
-      background: var(--amber-soft);
+      background: var(--merc-soft);
     }
 
     /* Sections */
@@ -486,7 +473,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--amber);
+      color: var(--merc);
       margin-bottom: 6px;
     }
 
@@ -504,9 +491,9 @@
       cursor: pointer;
     }
     .filter-btn.active, .filter-btn:hover {
-      background: var(--text);
-      color: #06070a;
-      border-color: var(--text);
+      background: var(--merc);
+      color: #05070a;
+      border-color: var(--merc);
     }
 
     /* Cards Grid */
@@ -517,7 +504,7 @@
     }
 
     .dossier-card {
-      background: var(--surface);
+      background: rgba(14, 17, 24, 0.94);
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
@@ -528,11 +515,11 @@
 
     .dossier-card:hover {
       transform: translateY(-4px);
-      border-color: var(--border-strong);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      border-color: var(--merc);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
     }
 
-    .dossier-card.is-live { border-color: rgba(255, 30, 20, 0.42); }
+    .dossier-card.is-live { border-color: rgba(255, 30, 20, 0.45); }
     .dossier-card.hidden-card { display: none; }
 
     .thumb-wrap {
@@ -552,7 +539,7 @@
     .dossier-card:hover .thumb-wrap img { transform: scale(1.05); }
 
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card-meta { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); font-weight: 700; }
+    .card-meta { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--merc); font-weight: 700; }
     .card-body h3 { font-size: 0.98rem; line-height: 1.28; }
 
     .card-foot {
@@ -569,7 +556,7 @@
     .copy-btn {
       background: none;
       border: 0;
-      color: var(--amber);
+      color: var(--merc);
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
@@ -581,7 +568,7 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
     .slate-card {
-      background: var(--surface);
+      background: rgba(14, 17, 24, 0.94);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
@@ -602,28 +589,27 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
-    .pill-crimson { background: var(--crimson-soft); color: #ff6b63; }
-    .pill-amber { background: var(--amber-soft); color: var(--amber); }
-    .pill-cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .pill-red { background: var(--red-soft); color: #ff6b63; }
+    .pill-merc { background: var(--merc-soft); color: var(--merc); }
 
     .channel-tile {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 18px 20px;
-      background: var(--surface);
+      background: rgba(14, 17, 24, 0.94);
       border: 1px solid var(--border);
       border-radius: 12px;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .channel-tile:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .channel-tile:hover { border-color: var(--merc); transform: translateY(-2px); }
     .channel-tile strong { display: block; font-size: 0.98rem; }
     .channel-tile span { color: var(--muted); font-size: 0.84rem; }
 
     /* FAQ & Dispatch */
     .faq-stack { display: grid; gap: 10px; max-width: 860px; }
     details {
-      background: var(--surface);
+      background: rgba(14, 17, 24, 0.94);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px 22px;
@@ -632,7 +618,7 @@
     details p { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.94rem; }
 
     .dispatch-panel {
-      background: linear-gradient(135deg, rgba(255, 30, 20, 0.14) 0%, var(--surface) 45%, rgba(255, 184, 0, 0.1) 100%);
+      background: linear-gradient(135deg, rgba(255, 30, 20, 0.16) 0%, var(--surface) 48%, rgba(0, 210, 190, 0.14) 100%);
       border: 1px solid var(--border-strong);
       border-radius: 16px;
       padding: 48px 32px;
@@ -652,12 +638,7 @@
       color: var(--text);
       font-size: 0.95rem;
     }
-    .toast {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: var(--cyan);
-      min-height: 20px;
-    }
+    .toast { margin-top: 14px; font-size: 0.88rem; color: var(--merc); min-height: 20px; }
 
     footer {
       border-top: 1px solid var(--border);
@@ -692,14 +673,14 @@
     <div class="ticker-track">
       <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 01:</strong> The Mercedes Mutiny (4:36)</div>
       <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 02:</strong> The Rival Ambush (4:36)</div>
-      <div class="ticker-item"><span class="tag-cyan">SERIES 01</span> <strong>2027 Reset Ep. 1:</strong> The 58/42 Flip (4:22)</div>
-      <div class="ticker-item"><span class="tag-amber">QUEUED</span> <strong>EP 03:</strong> The Wind Tunnel Gamble &bull; Dec 30</div>
-      <div class="ticker-item"><span class="tag-amber">QUEUED</span> <strong>EP 04:</strong> 2026 Power Unit Wars &bull; Dec 31</div>
+      <div class="ticker-item"><span class="tag-merc">SERIES 01</span> <strong>2027 Reset Ep. 1:</strong> The 58/42 Flip (4:22)</div>
+      <div class="ticker-item"><span class="tag-merc">QUEUED</span> <strong>EP 03:</strong> The Wind Tunnel Gamble &bull; Dec 30</div>
+      <div class="ticker-item"><span class="tag-live">QUEUED</span> <strong>EP 04:</strong> 2026 Power Unit Wars &bull; Dec 31</div>
       <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 01:</strong> The Mercedes Mutiny (4:36)</div>
       <div class="ticker-item"><span class="tag-live">● LIVE</span> <strong>EP 02:</strong> The Rival Ambush (4:36)</div>
-      <div class="ticker-item"><span class="tag-cyan">SERIES 01</span> <strong>2027 Reset Ep. 1:</strong> The 58/42 Flip (4:22)</div>
-      <div class="ticker-item"><span class="tag-amber">QUEUED</span> <strong>EP 03:</strong> The Wind Tunnel Gamble &bull; Dec 30</div>
-      <div class="ticker-item"><span class="tag-amber">QUEUED</span> <strong>EP 04:</strong> 2026 Power Unit Wars &bull; Dec 31</div>
+      <div class="ticker-item"><span class="tag-merc">SERIES 01</span> <strong>2027 Reset Ep. 1:</strong> The 58/42 Flip (4:22)</div>
+      <div class="ticker-item"><span class="tag-merc">QUEUED</span> <strong>EP 03:</strong> The Wind Tunnel Gamble &bull; Dec 30</div>
+      <div class="ticker-item"><span class="tag-live">QUEUED</span> <strong>EP 04:</strong> 2026 Power Unit Wars &bull; Dec 31</div>
     </div>
   </div>
 
@@ -707,7 +688,7 @@
   <nav aria-label="Primary Navigation">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="The F1 Wire Home">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <img src="channels4_profile.jpg" width="34" height="34" alt="The F1 Wire helmet emblem" class="brand-helmet" />
         <span>The F1 Wire</span>
       </a>
       <div class="nav-links">
@@ -719,7 +700,7 @@
       </div>
       <div class="nav-actions">
         <a href="#dispatch" class="btn btn-ghost">Dispatch</a>
-        <a href="https://www.youtube.com/@TheF1Wire" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">Watch @TheF1Wire</a>
+        <a href="https://www.youtube.com/@TheF1Wire" target="_blank" rel="noopener noreferrer" class="btn btn-red">Watch @TheF1Wire</a>
         <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
       </div>
     </div>
@@ -729,7 +710,7 @@
       <a href="#roadmap">Roadmap</a>
       <a href="#channels">Channels</a>
       <a href="#faq">FAQ</a>
-      <a href="#dispatch" class="btn btn-amber">Join Wire Dispatch</a>
+      <a href="#dispatch" class="btn btn-merc">Join Wire Dispatch</a>
     </div>
   </nav>
 
@@ -742,8 +723,8 @@
           <h1>The Stories Behind the <span>Pit Wall.</span></h1>
           <p class="hero-copy">Investigative Formula 1 documentaries, daily 9:16 Shorts, and technical dossiers built for fans who want the real leverage—never paddock filler.</p>
           <div class="hero-cta">
-            <a href="https://www.youtube.com/watch?v=fnKM36aZULY" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">Watch Episode 1 &rarr;</a>
-            <button type="button" class="btn btn-ghost" id="toggleEmbedBtn">Embed Player</button>
+            <a href="https://www.youtube.com/watch?v=fnKM36aZULY" target="_blank" rel="noopener noreferrer" class="btn btn-red">Watch Episode 1 &rarr;</a>
+            <a href="#reset-2027" class="btn btn-ghost">2027 Reset Slate</a>
           </div>
           <div class="hero-metrics">
             <div class="metric"><strong class="mono">3 LIVE</strong><span>Episodes Published</span></div>
@@ -758,15 +739,21 @@
             <span class="mono" id="monitorMeta">4:36 &bull; DEC 28</span>
           </div>
           <div class="monitor-stage" id="monitorStage">
-            <img id="monitorImg" src="ep1-mercedes-mutiny.jpg" width="1280" height="720" alt="The Mercedes Mutiny — The F1 Wire Episode 1" />
+            <iframe
+              id="monitorFrame"
+              src="https://www.youtube.com/embed/fnKM36aZULY"
+              title="The Mercedes Mutiny — The F1 Wire Episode 1"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
           </div>
           <div class="monitor-footer">
             <div class="monitor-tabs" role="tablist" aria-label="Featured Episode Selector">
-              <button type="button" class="tab-chip active" data-id="fnKM36aZULY" data-img="ep1-mercedes-mutiny.jpg" data-title="EP 01 &mdash; The Mercedes Mutiny" data-meta="4:36 &bull; DEC 28">Ep. 01 Mutiny</button>
-              <button type="button" class="tab-chip" data-id="qG2eixX14Kw" data-img="ep2-rival-ambush.jpg" data-title="EP 02 &mdash; The Rival Ambush" data-meta="4:36 &bull; DEC 29">Ep. 02 Ambush</button>
-              <button type="button" class="tab-chip" data-id="5-VnDJxDhv8" data-img="s1-ep1-58-42-flip.jpg" data-title="2027 RESET EP 01 &mdash; The 58/42 Flip" data-meta="4:22 &bull; SERIES 1">58/42 Flip</button>
+              <button type="button" class="tab-chip active" data-id="fnKM36aZULY" data-title="EP 01 &mdash; The Mercedes Mutiny" data-meta="4:36 &bull; DEC 28">Ep. 01 Mutiny</button>
+              <button type="button" class="tab-chip" data-id="qG2eixX14Kw" data-title="EP 02 &mdash; The Rival Ambush" data-meta="4:36 &bull; DEC 29">Ep. 02 Ambush</button>
+              <button type="button" class="tab-chip" data-id="5-VnDJxDhv8" data-title="2027 RESET EP 01 &mdash; The 58/42 Flip" data-meta="4:22 &bull; SERIES 1">58/42 Flip</button>
             </div>
-            <a id="monitorWatchLink" href="https://www.youtube.com/watch?v=fnKM36aZULY" target="_blank" rel="noopener noreferrer" class="btn btn-amber">Open on YouTube &nearr;</a>
+            <a id="monitorWatchLink" href="https://www.youtube.com/watch?v=fnKM36aZULY" target="_blank" rel="noopener noreferrer" class="btn btn-merc">Open on YouTube &nearr;</a>
           </div>
         </div>
       </div>
@@ -817,36 +804,18 @@
           </article>
 
           <article class="dossier-card" data-status="queued">
-            <div class="thumb-wrap">
-              <img src="ep3-wind-tunnel-gamble.jpg" width="1280" height="720" alt="The Wind Tunnel Gamble cover" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <div class="card-meta">Ep 03 &bull; Queued</div>
-              <h3>The Wind Tunnel Gamble</h3>
-              <div class="card-foot"><span>Dec 30</span><span>Scheduled</span></div>
-            </div>
+            <div class="thumb-wrap"><img src="ep3-wind-tunnel-gamble.jpg" width="1280" height="720" alt="The Wind Tunnel Gamble cover" loading="lazy" /></div>
+            <div class="card-body"><div class="card-meta">Ep 03 &bull; Queued</div><h3>The Wind Tunnel Gamble</h3><div class="card-foot"><span>Dec 30</span><span>Scheduled</span></div></div>
           </article>
 
           <article class="dossier-card" data-status="queued">
-            <div class="thumb-wrap">
-              <img src="ep4-power-unit-wars.jpg" width="1280" height="720" alt="2026 Power Unit Wars cover" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <div class="card-meta">Ep 04 &bull; Queued</div>
-              <h3>2026 Power Unit Wars</h3>
-              <div class="card-foot"><span>Dec 31</span><span>Scheduled</span></div>
-            </div>
+            <div class="thumb-wrap"><img src="ep4-power-unit-wars.jpg" width="1280" height="720" alt="2026 Power Unit Wars cover" loading="lazy" /></div>
+            <div class="card-body"><div class="card-meta">Ep 04 &bull; Queued</div><h3>2026 Power Unit Wars</h3><div class="card-foot"><span>Dec 31</span><span>Scheduled</span></div></div>
           </article>
 
           <article class="dossier-card" data-status="queued">
-            <div class="thumb-wrap">
-              <img src="ep5-grid-reset.jpg" width="1280" height="720" alt="The Grid Reset cover" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <div class="card-meta">Ep 05 &bull; Queued</div>
-              <h3>The Grid Reset</h3>
-              <div class="card-foot"><span>Jan 1</span><span>Scheduled</span></div>
-            </div>
+            <div class="thumb-wrap"><img src="ep5-grid-reset.jpg" width="1280" height="720" alt="The Grid Reset cover" loading="lazy" /></div>
+            <div class="card-body"><div class="card-meta">Ep 05 &bull; Queued</div><h3>The Grid Reset</h3><div class="card-foot"><span>Jan 1</span><span>Scheduled</span></div></div>
           </article>
         </div>
       </div>
@@ -912,22 +881,22 @@
         </div>
         <div class="grid-2">
           <article class="slate-card">
-            <span class="pill pill-amber">Series 01 &bull; Active</span>
+            <span class="pill pill-merc">Series 01 &bull; Active</span>
             <h3>The 2027 Reset</h3>
             <p>Regulation rewrites, power unit politics, and technical loopholes reshaping Formula 1’s next cycle.</p>
           </article>
           <article class="slate-card">
-            <span class="pill pill-cyan">Series 02 &bull; In Production</span>
+            <span class="pill pill-merc">Series 02 &bull; In Production</span>
             <h3>Banned in F1</h3>
             <p>Grey-area inventions, suspension tricks, and aerodynamic innovations that forced the FIA to intervene.</p>
           </article>
           <article class="slate-card">
-            <span class="pill pill-crimson">Series 03 &bull; Upcoming</span>
+            <span class="pill pill-red">Series 03 &bull; Upcoming</span>
             <h3>Teams That Disappeared</h3>
             <p>Ambitious entries, factory exits, and financial collisions that erased constructors from the grid.</p>
           </article>
           <article class="slate-card">
-            <span class="pill pill-amber">Series 04 &bull; Upcoming</span>
+            <span class="pill pill-red">Series 04 &bull; Upcoming</span>
             <h3>The Greatest Rivalries</h3>
             <p>Teammate flashpoints, strategy ambushes, and title-deciding mind games across eras.</p>
           </article>
@@ -987,7 +956,7 @@
           <form class="dispatch-form" id="dispatchForm">
             <label for="emailInput" class="skip-link">Email address</label>
             <input type="email" id="emailInput" placeholder="you@domain.com" required />
-            <button type="submit" class="btn btn-crimson">Join Dispatch</button>
+            <button type="submit" class="btn btn-red">Join Dispatch</button>
           </form>
           <div class="toast" id="dispatchToast" role="status" aria-live="polite"></div>
         </div>
@@ -1015,44 +984,25 @@
       menuToggle.setAttribute('aria-expanded', String(open));
     });
 
-    // Monitor tab switcher + optional inline embed
     const chips = document.querySelectorAll('.tab-chip');
-    const stage = document.getElementById('monitorStage');
+    const frame = document.getElementById('monitorFrame');
     const titleEl = document.getElementById('monitorTitle');
     const metaEl = document.getElementById('monitorMeta');
     const watchLink = document.getElementById('monitorWatchLink');
-    const embedBtn = document.getElementById('toggleEmbedBtn');
-    let activeVideo = { id: 'fnKM36aZULY', img: 'ep1-mercedes-mutiny.jpg', alt: 'The Mercedes Mutiny' };
-    let embedActive = false;
-
-    function renderStage() {
-      if (embedActive) {
-        stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${activeVideo.id}" title="${activeVideo.alt}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-        embedBtn.textContent = 'Show Cover Art';
-      } else {
-        stage.innerHTML = `<img src="${activeVideo.img}" width="1280" height="720" alt="${activeVideo.alt}" />`;
-        embedBtn.textContent = 'Embed Player';
-      }
-    }
 
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
         chips.forEach((c) => c.classList.remove('active'));
         chip.classList.add('active');
-        activeVideo = { id: chip.dataset.id, img: chip.dataset.img, alt: chip.textContent.trim() };
+        const id = chip.dataset.id;
+        frame.src = `https://www.youtube.com/embed/${id}`;
+        frame.title = chip.textContent.trim();
         titleEl.innerHTML = chip.dataset.title;
         metaEl.innerHTML = chip.dataset.meta;
-        watchLink.href = `https://www.youtube.com/watch?v=${activeVideo.id}`;
-        renderStage();
+        watchLink.href = `https://www.youtube.com/watch?v=${id}`;
       });
     });
 
-    embedBtn.addEventListener('click', () => {
-      embedActive = !embedActive;
-      renderStage();
-    });
-
-    // Launch series filter
     const filterBtns = document.querySelectorAll('.filter-btn');
     const launchCards = document.querySelectorAll('#dossiers .dossier-card');
     filterBtns.forEach((btn) => {
@@ -1066,7 +1016,6 @@
       });
     });
 
-    // Copy episode link
     const toast = document.getElementById('dispatchToast');
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -1080,7 +1029,6 @@
       });
     });
 
-    // Dispatch form
     document.getElementById('dispatchForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('emailInput');
