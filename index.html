@@ -169,9 +169,8 @@
     .monitor-stage { position:relative; aspect-ratio:16/9; background:#050609; }
     .facade-btn { position:relative; width:100%; height:100%; padding:0; border:0; background:#050609; cursor:pointer; display:block; }
     .facade-btn img,.monitor-stage iframe { width:100%; height:100%; object-fit:cover; border:0; display:block; }
-    .facade-play { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:radial-gradient(circle,rgba(8,10,15,.35),rgba(8,10,15,.72)); }
-    .facade-circle { width:68px; height:68px; border-radius:50%; background:var(--red); color:#fff; font-size:1.35rem; display:grid; place-items:center; }
-    .facade-caption { font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:rgba(8,10,15,.85); border:1px solid var(--border-strong); padding:5px 12px; border-radius:999px; }
+    .facade-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle,rgba(8,10,15,.22),rgba(8,10,15,.55)); }
+    .facade-circle { width:68px; height:68px; border-radius:50%; background:var(--red); color:#fff; font-size:1.35rem; display:grid; place-items:center; box-shadow:0 12px 32px rgba(255,30,20,.45); }
     .monitor-footer { padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .monitor-tabs { display:flex; gap:8px; flex-wrap:wrap; }
     .tab-chip { padding:6px 11px; border-radius:6px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size:.76rem; font-weight:600; cursor:pointer; }
@@ -268,9 +267,9 @@
           <span class="mono" id="monitorMeta">4:36 &bull; DEC 28</span>
         </div>
         <div class="monitor-stage" id="monitorStage">
-          <button type="button" class="facade-btn" id="facadePlayBtn" data-id="fnKM36aZULY" data-title="The Mercedes Mutiny">
+          <button type="button" class="facade-btn" id="facadePlayBtn" data-id="fnKM36aZULY" data-title="The Mercedes Mutiny" aria-label="Play The Mercedes Mutiny">
             <img src="images/ep1-mercedes-mutiny.jpg" width="1280" height="720" alt="The Mercedes Mutiny cover" />
-            <div class="facade-play"><span class="facade-circle">&#9654;</span><span class="facade-caption">Load YouTube Player &bull; 4:36</span></div>
+            <div class="facade-play"><span class="facade-circle">&#9654;</span></div>
           </button>
         </div>
         <div class="monitor-footer">
@@ -402,7 +401,7 @@
         heroWatchBtn.innerHTML = chip.dataset.cta;
         heroSeriesBtn.href = chip.dataset.seriesTarget;
         heroSeriesBtn.innerHTML = chip.dataset.seriesLabel;
-        stage.innerHTML = `<button type="button" class="facade-btn" id="facadePlayBtn" data-id="${chip.dataset.id}" data-title="${chip.textContent.trim()}"><img src="${chip.dataset.img}" width="1280" height="720" alt="${chip.textContent.trim()}" /><div class="facade-play"><span class="facade-circle">&#9654;</span><span class="facade-caption">Load YouTube Player</span></div></button>`;
+        stage.innerHTML = `<button type="button" class="facade-btn" id="facadePlayBtn" data-id="${chip.dataset.id}" data-title="${chip.textContent.trim()}" aria-label="Play ${chip.textContent.trim()}"><img src="${chip.dataset.img}" width="1280" height="720" alt="${chip.textContent.trim()}" /><div class="facade-play"><span class="facade-circle">&#9654;</span></div></button>`;
         bindFacade();
       });
     });
